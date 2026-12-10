@@ -78,7 +78,7 @@ Validada em 09/12/2026 em 11 processos (agravos, habeas corpus e recambiamentos)
 Por JS, um processo por chamada; no fim da chamada, já pesquisar o próximo (`txtPesquisaRapida` + `submit`):
 1. Esperar o título da aba ter o número esperado (senão parar).
 2. Link da barra com imagem "Gerenciar Marcador"; no `ifrVisualizacao`, trocar `confirm` por função que devolve `true` e clicar no link com `acaoRemover(...)` cujo texto tem "RECURSO - DECIS". Prova: a lista fica sem marcadores.
-3. Link "Concluir Processo"; conferir `optSomenteConcluir` marcado e clicar em Salvar. Prova: "Processo não possui andamentos abertos."
+3. Link "Concluir Processo"; conferir `optSomenteConcluir` marcado e clicar em Salvar. Esperar até 8 s pela prova "Processo não possui andamentos abertos." antes de pesquisar o próximo (com 3 s fixos a prova não apareceu numa vez; reabrir o processo e conferir que a barra só mostra "Reabrir Processo").
 
 ## Modelos
 
