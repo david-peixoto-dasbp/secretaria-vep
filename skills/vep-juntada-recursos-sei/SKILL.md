@@ -22,6 +22,7 @@ O que chega ao SEI da VEP-SEC com o marcador:
 7. Login do SEEU: depois de logado, **não abrir `/seeu/` nem `usuario/logon.do`** (derruba a sessão; aconteceu em 09/12/2026). Deixar a tela principal (frameset) aberta numa aba e usar outra aba para as capas.
 8. **Antes de juntar, ver se o documento já está nos autos** (mesmo nº de ofício no nome do arquivo ou juntada de acórdão recente). Se já estiver, não juntar de novo: a certidão do SEI registra a mov. existente. Processo **arquivado** não mostra "Juntar Documento": não desarquivar sem ordem do usuário.
 9. Acórdão incompleto (sem o voto, "Insira o voto aqui..."): não juntar; deixar com o usuário.
+10. **Marcador amarelo "Aguardando resposta"** (id 4707; não usar o duplicado "Aguadando Resposta") sempre que houver determinação ou ato que espere retorno: ofício ou e-mail com prazo, pedido de confirmação de recebimento, despacho que manda juntar a resposta quando chegar. No texto do marcador: de quem se espera, o documento (nº SEI) e o prazo. O marcador de tarefa (rosa ou da Corregedoria) sai quando a tarefa termina; o amarelo fica e o processo não é concluído enquanto se espera.
 
 ## Fase 1: levantamento (só leitura)
 
