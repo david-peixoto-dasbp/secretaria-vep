@@ -5,7 +5,7 @@ description: Junta no SEEU da VEP de Boa Vista/RR, com pendência de análise, o
 
 # Juntada no SEEU dos recursos vindos pelo SEI (marcador rosa)
 
-Versão 0.3 (10/12/2026). Primeira execução: 16 processos SEI com o marcador em 09/12/2026; 11 juntados e certificados no mesmo dia (leva 1, bloco 60596). Leva 2 em 10/12/2026: apelação e embargos com vários réus (10 juntadas em 2 processos SEI, bloco 60600); um acórdão já estava juntado e foi só certificado; uma apelação ficou com o usuário porque o acórdão veio sem o voto. Técnicas de tela: `vep-sei-seeu-canaime`. O lançamento dos dados no SEEU depois da juntada é da `vep-acordao` (pena) ou da skill do ato.
+Versão 0.4 (10/12/2026). Primeira execução: 16 processos SEI com o marcador em 09/12/2026; 11 juntados e certificados no mesmo dia (leva 1, bloco 60596). Leva 2 em 10/12/2026: apelação e embargos com vários réus (10 juntadas em 2 processos SEI, bloco 60600); um acórdão já estava juntado e foi só certificado; uma apelação ficou com o usuário porque o acórdão veio sem o voto. Técnicas de tela: `vep-sei-seeu-canaime`. O lançamento dos dados no SEEU depois da juntada é da `vep-acordao` (pena) ou da skill do ato.
 
 O que chega ao SEI da VEP-SEC com o marcador:
 - Secretaria da Câmara Criminal (SCCR): ofício ou memorando-circular com acórdão de agravo em execução, HC, apelação ou embargos, às vezes com certidão de trânsito.
@@ -79,6 +79,27 @@ Por JS, um processo por chamada; no fim da chamada, já pesquisar o próximo (`t
 1. Esperar o título da aba ter o número esperado (senão parar).
 2. Link da barra com imagem "Gerenciar Marcador"; no `ifrVisualizacao`, trocar `confirm` por função que devolve `true` e clicar no link com `acaoRemover(...)` cujo texto tem "RECURSO - DECIS". Prova: a lista fica sem marcadores.
 3. Link "Concluir Processo"; conferir `optSomenteConcluir` marcado e clicar em Salvar. Esperar até 8 s pela prova "Processo não possui andamentos abertos." antes de pesquisar o próximo (com 3 s fixos a prova não apareceu numa vez; reabrir o processo e conferir que a barra só mostra "Reabrir Processo").
+
+## Marcador "SEEU CORREGEDORIA DE PRESÍDIOS" (validado em 10/12/2026 em 9 processos)
+
+Mesmo fluxo, mas o marcador reúne casos diferentes. Ler todos os documentos antes do plano (internos pelo JS; externos em PDF por captura de tela do visualizador) e separar:
+- **Juntada no comunicado da Corregedoria** (classe 12121, área 16100): recambiamento com despacho da Juíza Auxiliar (GABJA), ofício e e-mail de envio. Tipo 37, descrição 10053. Modelo de certidão "recambiamento".
+- **Juntada na execução de outra área**: acórdão de agravo, apelação ou revisão criminal (Fechado/Semiaberto 3757, Regime Aberto 3758, Multa Penal 15702). Confirmar a execução pela aba Processos Criminais.
+- **Despacho que manda juntar e oficiar** (cópia integral do SEI na execução, ofício a SEJUC, comunicação a outro juízo): juntar, minutar os ofícios no SEI pelo modelo de um ofício anterior da VEP-SEC e deixar o processo aberto.
+- **Só ciência** (GABJA juntou no SEI principal) ou **já juntado** (certidão anterior da Secretaria): tirar o marcador e concluir, sem juntada.
+
+Na leva de 10/12/2026 os ofícios minutados entraram no mesmo bloco das certidões; o usuário revisou e assinou.
+
+## Trocar a área do SEEU
+
+Link `#alterarAreaAtuacao` da página (abre um diálogo num iframe); clicar no link do código desejado. Prova: "Atuação:" na capa. A troca vale para todas as abas: voltar para Fechado/Semiaberto no fim. A busca por nome também aceita forçar `codVara` com o código da área, sem trocar a atuação.
+
+## Arquivo do SEI sem baixar (Chrome sem acesso ao computador)
+
+Validado em 10/12/2026 no Chrome do trabalho, que não está ligado à sessão:
+1. Na aba do SEEU: `window.open('https://sei.tjrr.jus.br/sei/')`. A aba aberta tem `window.opener` apontando para a aba do SEEU, mesmo depois que esta navega.
+2. Na aba do SEEU, já na tela de juntada com o tipo escolhido: `addEventListener('message', ...)` que recebe `{name, buf}`, monta `new File([buf], name, {type:'application/pdf'})`, põe em `input[name=arquivosFile]` por `DataTransfer` e dispara `change` (o SEEU faz o upload e recarrega).
+3. Na aba do SEI: abrir "Gerar Arquivo PDF do Processo" e mandar o formulário `frmProcedimentoPdf` por `fetch` (corpo em ISO-8859-1 com `escape()`), com `hdnFlagGerar=1` e `optTodos` ou `optApenas`. Em `hdnDocumentosApenas` cada item é `id_documento±texto`, separados por `¥` (o id é o da âncora `anchor<id>` da árvore). A resposta traz o link `acao=exibir_arquivo`; baixar com `fetch` e enviar com `window.opener.postMessage({name, buf}, 'https://seeu.pje.jus.br', [buf])`.
 
 ## Modelos
 
