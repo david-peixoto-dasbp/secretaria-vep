@@ -5,7 +5,7 @@ description: Confere no SEEU da VEP de Boa Vista/RR guia de execução nova ou d
 
 # Conferência de guia nova no SEEU
 
-Usar para processo recém-distribuído, guia nova juntada em execução em curso, guia de condenação anterior ou guia definitiva que converte a provisória. Versão 0.3 (19/11/2026): devolução da guia só nos casos graves. Versão 0.2 (19/11/2026): a conferência dos dados da pena, as retificações e a certidão de saneamento passaram para a `vep-conferencia-cadastro`; esta skill fica com o enquadramento na Portaria e o encaminhamento. Versão 0.1 (16/11/2026), montada a partir das certidões de conferência lavradas em 05, 10 e 11/11/2026 (1001320-17.2026, 1001335-83.2026, 1001355-74.2026, 1001380-87.2026, 1001385-12.2026) e da triagem de 16/11/2026; o fluxo completo ainda não foi validado em campo com esta skill. Cópia no repositório da Secretaria: `skills/vep-guia-nova`.
+Usar para processo recém-distribuído, guia nova juntada em execução em curso, guia de condenação anterior ou guia definitiva que converte a provisória. Versão 0.4 (09/12/2026): guia distribuída como execução nova quando o apenado já tem execução em aberto: certidão e conclusão, sem conferência (Fase 1, item 8, e modelo próprio; validada no 1001496-93.2026.8.23.0010, movs. 10 e 11). Versão 0.3 (19/11/2026): devolução da guia só nos casos graves. Versão 0.2 (19/11/2026): a conferência dos dados da pena, as retificações e a certidão de saneamento passaram para a `vep-conferencia-cadastro`; esta skill fica com o enquadramento na Portaria e o encaminhamento. Versão 0.1 (16/11/2026), montada a partir das certidões de conferência lavradas em 05, 10 e 11/11/2026 (1001320-17.2026, 1001335-83.2026, 1001355-74.2026, 1001380-87.2026, 1001385-12.2026) e da triagem de 16/11/2026; o fluxo completo ainda não foi validado em campo com esta skill. Cópia no repositório da Secretaria: `skills/vep-guia-nova`.
 
 ## Regras
 
@@ -25,7 +25,7 @@ Documentos: sentença, acórdão, certidão de trânsito, decisão de recebiment
 5. **Prescrição:** apurada na conferência; havendo indício, vista ao MP e à defesa e conclusão (Fase 3). Não declarar nem descadastrar nada.
 6. **Execução provisória convertida (art. 30, § 2º):** a Distribuição junta acórdão e trânsito com a guia definitiva; conferir se o acórdão alterou a pena (se sim, `vep-acordao`).
 7. **Situação prisional:** preso (unidade pela última anotação da certidão carcerária) ou solto (endereço). Capa com "Não existe data de início de cumprimento" indica apenado solto ou cadastro de prisão faltando.
-8. **Outros processos do apenado:** execução já em curso exige soma ou unificação; não instaurar progressão nem extinção com cálculo incompleto.
+8. **Outros processos do apenado:** execução já em curso exige soma ou unificação; não instaurar progressão nem extinção com cálculo incompleto. Procurar na aba Outros Processos do Apenado e na busca por nome e CPF; o cadastro antigo pode ter outra grafia, outro RJI ou não ter CPF (no 1001496-93.2026: "Luis" com CPF na nova, "Luiz" sem CPF na antiga), e a identidade se confirma pela certidão carcerária do Canaimé. **Guia distribuída como execução nova quando o apenado já tem execução em aberto** (padrão do usuário, 09/12/2026): não conferir nem retificar o cadastro da execução nova; juntar nela certidão (modelo abaixo) e fazer conclusão para DECISÃO, agrupador GUIA NOVA E UNIFICAÇÃO (Res. CNJ 113/2010, art. 3º, § 1º: um só processo de execução por apenado; LEP, art. 111, parágrafo único: soma das penas para fixar o regime). O juiz manda cancelar a distribuição; a conferência e a reincidência (art. 22) se fazem depois, na execução antiga. Na certidão, apontar o que o juiz precisa saber: crime novo praticado no curso da execução antiga, benefício concedido lá sem a nova pena, detração da execução nova que coincide com o cumprimento da antiga.
 
 ## Fase 2. Plano
 
@@ -47,9 +47,22 @@ Por processo: inconsistências achadas e retificação proposta, texto da certid
 | Reincidência cadastrada | Ciência à defesa e ao MP (art. 22, § 2º); impugnação: vista à parte contrária e conclusão (§ 3º) |
 | Indício de prescrição | Vista ao MP e à defesa e conclusão (`vep-atos-ordinatorios` C) |
 | Guia com erro grave (aprovado no relatório) | Ofício de devolução ao juízo da condenação (art. 21, § 1º) ou devolução ao Setor de Distribuição (§ 2º) |
+| Guia distribuída como execução nova, com execução do mesmo apenado em aberto | Certidão (modelo abaixo) e conclusão para DECISÃO, agrupador GUIA NOVA E UNIFICAÇÃO (Fase 1, item 8); o juiz manda cancelar a distribuição |
 
 4. **Atestado de pena:** emitir em até 60 dias do início ou reinício do cumprimento (art. 5º).
 5. **Prova:** sequenciais da certidão, retificações e remessas; cálculo conferido.
+
+## Modelo de certidão: guia nova com execução em aberto
+
+> CERTIFICO que a guia de execução [provisória/definitiva] da Ação Penal nº ... ([vara de origem]; [crime] praticado em DD/MM/AAAA; pena de ..., regime ...; sentença de DD/MM/AAAA), juntada no mov. N, foi distribuída como nova execução. O reeducando NOME, contudo, já cumpre pena na Execução nº ..., em trâmite nesta Vara[, onde está cadastrado como NOME2] (Ação Penal nº ...; [crime] praticado em DD/MM/AAAA; pena de ...; trânsito em julgado em DD/MM/AAAA).
+>
+> CERTIFICO que a identidade foi confirmada pela certidão carcerária do sistema Canaimé (CPF ..., nascido em DD/MM/AAAA), que vincula o reeducando àquela execução.
+>
+> [CERTIFICO, ainda, que ... (o que o juiz precisa saber: crime novo no curso da execução antiga; benefício concedido lá sem a nova pena; detração em duplicidade).]
+>
+> Diante disso, considerando que o processo de execução deve ser único e reunir todas as condenações do reeducando (Resolução CNJ nº 113/2010, art. 3º, § 1º), faço os autos conclusos para deliberação quanto à distribuição desta guia e à soma das penas (art. 111, parágrafo único, da LEP).
+
+A certidão vai com a pendência de análise de juntada marcada; no primeiro caso (1001496-93.2026), a pendência da guia ficou para depois da decisão.
 
 ## Entrega
 
@@ -59,4 +72,6 @@ Tabela com processo, apenado, inconsistências, retificações, encaminhamento e
 
 - As mesmas da `vep-atos-ordinatorios` (remessa, intimação, concluso) e da `vep-instrucao-incidentes` (juntada com modelo e editor CKEditor, Salvar na prévia, nunca Voltar).
 - Cálculo dos Requisitos Temporais: aba Informações Adicionais, clique real (não vem no `fetch`).
+- Enviar Concluso (validado em 09/12/2026, 1001496-93.2026): depois de assinar a certidão, na tela Movimentar Processo, link "Enviar Concluso"; o diálogo `enviarConcluso.do` fica num frame (percorrer `window.frames`); `codTipoConclusao` 15 (DECISÃO), `idAgrupador` 295327 (GUIA NOVA E UNIFICAÇÃO), `idLogonResponsavel` do juiz da Vara, `flagUrgente` Não, salvo ordem do usuário; reler os três campos e o número do processo antes de `enviarConclusoButton`. Prova: "CONCLUSOS PARA DECISÃO" e, na capa, "Pré-Analisar Conclusão: DECISÃO (Ref. JUNTADA DE CERTIDÃO ...)".
+- Sessão nova do SEEU: a primeira assinatura pede o código do e-mail (notificar o usuário com o número do processo e esperar); as seguintes passam sozinhas.
 - Retornos de JS curtos, sem URL, `=`, `?` ou CPF.
