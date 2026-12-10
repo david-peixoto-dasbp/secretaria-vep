@@ -5,7 +5,7 @@ description: Junta no SEEU da VEP de Boa Vista/RR, com pendência de análise, o
 
 # Juntada no SEEU dos recursos vindos pelo SEI (marcador rosa)
 
-Versão 0.1 (09/12/2026). Primeira execução: 16 processos SEI com o marcador em 09/12/2026. Técnicas de tela: `vep-sei-seeu-canaime`. O lançamento dos dados no SEEU depois da juntada é da `vep-acordao` (pena) ou da skill do ato.
+Versão 0.2 (09/12/2026). Primeira execução: 16 processos SEI com o marcador em 09/12/2026; 11 juntados e certificados no mesmo dia, as apelações ficaram para a segunda leva. Técnicas de tela: `vep-sei-seeu-canaime`. O lançamento dos dados no SEEU depois da juntada é da `vep-acordao` (pena) ou da skill do ato.
 
 O que chega ao SEI da VEP-SEC com o marcador:
 - Secretaria da Câmara Criminal (SCCR): ofício ou memorando-circular com acórdão de agravo em execução, HC, apelação ou embargos, às vezes com certidão de trânsito.
@@ -36,11 +36,27 @@ Tabela por processo: SEI, recurso, apenado, execução (área), resultado, alert
 
 ## Fase 3: execução, processo a processo
 
-1. **Área.** Trocar a atuação na tela principal quando a execução for de outra área (autorizado pelo usuário).
-2. **Juntar Documento** (técnica na `vep-sei-seeu-canaime`): Tipo Movimento "JUNTADA DE ACÓRDÃO" para acórdão; "JUNTADA DE OFÍCIO DE OUTROS ÓRGÃOS" para recambiamento e comunicações. Arquivo: o PDF do SEI com ofício e acórdão; em processo SEI longo, só as páginas novas (`qpdf <pdf> --pages . 132-135 -- saida.pdf`). Descrição do arquivo: "Ofício nº ... e acórdão do [recurso] nº ... (SEI nº ...)". Pendência de análise **marcada**.
-3. **Assinar** e anotar a seq. da juntada (prova).
-4. **SEI:** Incluir Documento > Certidão, Texto Inicial "Nenhum", nível Público; corpo pelo modelo; Salvar e conferir `checkDirty()`; conferir na visualização. Pedir a assinatura ao usuário.
+Validada em 09/12/2026 em 11 processos (agravos, habeas corpus e recambiamentos), com as juntadas agrupadas por área.
+
+1. **Área.** Agrupar as juntadas por área e trocar a atuação pelo seletor do topo da tela principal (autorizado pelo usuário). Áreas vistas: Fechado/Semiaberto; Regime Aberto; Multa Penal; "TJRR - BOA VISTA - CORREGEDORIA DOS PRESIDIOS" (comunicados de mandado de prisão e recambiamento). No fim, voltar para Fechado/Semiaberto.
+2. **Juntar Documento** (técnica na `vep-sei-seeu-canaime`):
+   - Tipo Movimento: agravo ou HC, 155 "ACÓRDÃO - RECURSO DE AGRAVO"; apelação, 84 "ACÓRDÃO - RECURSO DE APELAÇÃO"; recambiamento e comunicações, 37 "OFÍCIO DE OUTROS ÓRGÃOS".
+   - Arquivo: o PDF do SEI com ofício e acórdão. Em processo SEI longo, só as páginas novas (`qpdf <pdf> --pages . 132-135 -- saida.pdf`).
+   - Descrição do arquivo (`tipo0`): 46 "Acórdão" ou 10053 "Ofício de Outros Órgãos".
+   - Pendência de análise **marcada** (`ckbsGerarPendenciaAnlaiseJuntada`).
+   - O nível de sigilo do documento sai "Segredo" por padrão: é o normal desses processos.
+3. **Assinar** e anotar a seq. da juntada (prova). Só a primeira assinatura da sessão pede o código do e-mail.
+4. **Certidão no SEI:** criar e gravar pelo roteiro "Certidão no SEI" abaixo; conferir na visualização o texto e a versão. Pedir a assinatura ao usuário.
 5. Assinada a certidão: retirar o marcador e Concluir Processo.
+
+## Certidão no SEI (validado em 09/12/2026)
+
+1. Pesquisa rápida pelo processo; no `ifrConteudoVisualizacao`, clicar no link cuja imagem tem título "Incluir Documento"; no `ifrVisualizacao`, clicar no link de texto "Certidão".
+2. No formulário (`ifrVisualizacao`): `optNenhum` marcado, `txtDescricao` = "Juntada no SEEU", clicar em `optPublico`. Antes de `btnSalvar.click()`, trocar `window.open` da página e do `ifrConteudoVisualizacao` por uma função que só guarda o endereço: assim o editor não abre em janela solta. A árvore mostra "Certidão <nº>".
+3. Abrir o editor na própria aba: `location.href = new URL(ifrConteudoVisualizacao.contentWindow.linkEditarConteudo, ...).href`. Na primeira carga o editor fica em "Carregando..." (`divCarregando` visível): esperar 5 s e dar `location.reload()`; depois de cerca de 8 s ele abre.
+4. Corpo: a instância do CKEditor com `readOnly` falso (era `txaEditor_283`); `setData('<p class="Texto_Justificado_Recuo_Primeira_Linha">...</p>')`.
+5. Salvar com clique real: clicar no texto (cerca de (700, 217)) e no botão "Salvar" da barra (cerca de (120, 19)); esperar 4 s e repetir clique no texto e Salvar (às vezes a primeira não grava). `execCommand('save')` não funciona. Prova: `checkDirty()` falso em todas as instâncias.
+6. Conferir: abrir o processo, clicar na última "Certidão" da árvore e ler o texto e "versão 3" na visualização.
 
 ## Modelos
 
