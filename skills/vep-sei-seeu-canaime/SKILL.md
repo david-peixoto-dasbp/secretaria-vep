@@ -5,7 +5,7 @@ description: "Técnicas validadas para operar pelo Chrome o SEI do TJRR, o SEEU 
 
 # Técnicas de tela: SEI, SEEU e Canaimé
 
-Validadas em 23/11/2026 no Chrome do trabalho; ampliadas em 24/11/2026 (Multa Penal: remessas, reenvio do DJ e finalização da conclusão em lote) e em 09/12/2026 no Chrome de casa (PDF do SEI por aba, marcadores, juntada de acórdão, busca por nome em lote, sessão do SEEU). Complementa as regras de cada skill do cartório: esta skill diz **como** clicar, não **se** pode.
+Validadas em 23/11/2026 no Chrome do trabalho; ampliadas em 24/11/2026 (Multa Penal: remessas, reenvio do DJ e finalização da conclusão em lote) em 09/12/2026 no Chrome de casa (PDF do SEI por aba, marcadores, juntada de acórdão, busca por nome em lote, sessão do SEEU) e em 10/12/2026 (bloco de assinatura, retirada de marcador e conclusão no SEI, seqs. por fetch). Complementa as regras de cada skill do cartório: esta skill diz **como** clicar, não **se** pode.
 
 ## Gerais
 
@@ -66,8 +66,9 @@ Validadas em 23/11/2026 no Chrome do trabalho; ampliadas em 24/11/2026 (Multa Pe
 - Tipo Movimento (`idTipoDocumento`): 155 ACÓRDÃO - RECURSO DE AGRAVO; 84 ACÓRDÃO - RECURSO DE APELAÇÃO; 25 ACÓRDÃO; 37 OFÍCIO DE OUTROS ÓRGÃOS. Valor por `value` e evento `change`.
 - `file_upload` no file-input achado pelo `find` ("Escolher arquivos"); o arquivo entra numa tabela com o select de descrição `tipo0` (46 Acórdão; 102 Ofício (Outros); 10053 Ofício de Outros Órgãos).
 - Pendência de análise: checkbox `ckbsGerarPendenciaAnlaiseJuntada`, vem marcado.
+- O select de descrição é `select[name=tipos]` (id `tipo0`). Esperar a linha do PDF na tabela e o endereço `juntarDocumento.do` antes de mexer.
 - Depois do `file_upload` a página recarrega (juntarDocumento.do) e pode demorar mais de 20 s com o SEEU instável: esperar `readyState` completo e o `tipo0` existir antes de mexer.
-- Assinar: botão "Assinar" no pé da página. Levar o botão ao centro com `scrollIntoView({block:'center'})` e clicar em cerca de (1255, 561) em janela de 607 px (ou (1255, 504) em 551 px); conferir na screenshot. Prova: a tela "Movimentar Processo" com a juntada; a seq. sai na capa. Na primeira assinatura da sessão abre "Confirme seu código" (6 caixas, código no e-mail, vale 5 min, botão Reenviar): é do usuário; dizer o nome exato da aba onde a janela está.
+- Assinar: botão "Assinar" no pé da página. Levar o botão ao centro com `scrollIntoView({block:'center'})` e clicar em cerca de (1255, 561) em janela de 607 px (ou (1255, 504) em 551 px); conferir na screenshot. Prova: a tela "Movimentar Processo" com a juntada; a seq. sai na capa. Coordenada geral: centro do botão por `getBoundingClientRect()` vezes 1366/`innerWidth` (em 10/12/2026, janela de 1517 x 612 CSS: (1411, 561) virou (1258, 504) na screenshot). Processo arquivado não tem o botão "Juntar Documento". Na primeira assinatura da sessão abre "Confirme seu código" (6 caixas, código no e-mail, vale 5 min, botão Reenviar): é do usuário; dizer o nome exato da aba onde a janela está.
 - Comunicado de Mandado de Prisão fica no juízo "TJRR - BOA VISTA - CORREGEDORIA DOS PRESIDIOS": na área da VEP a capa não mostra "Juntar Documento"; trocar a área.
 
 **Capa e busca sem abrir telas:**
@@ -85,6 +86,9 @@ Validadas em 23/11/2026 no Chrome do trabalho; ampliadas em 24/11/2026 (Multa Pe
 - **Seções:** `CKEDITOR.instances`, editáveis com `readOnly=false`. No ofício feito por modelo, em ordem: data, destinatário, assunto e referências, corpo. Na certidão com texto "Nenhum", só o corpo. Manter as classes (`Texto_Justificado_Recuo_Primeira_Linha`, `Texto_Alinhado_Direita`).
 - **Salvar e confirmar:** clicar em "Salvar" na barra do editor e verificar `checkDirty()` em todas as seções. **Se continuar `true`, não gravou.** Clicar dentro do texto, substituir alert e confirm e salvar de novo. Voltar com conteúdo não salvo dispara "Leave site?".
 - **Conferir antes da assinatura:** voltar ao processo (navigate back), abrir o documento na árvore e ler na visualização o texto e o número da versão. Só então pedir a assinatura.
+- **Bloco de assinatura:** link "Incluir em Bloco de Assinatura" da barra do documento; `btnNovoAssinatura` cria o bloco (`txtDescricao`, Salvar) e `sbmIncluir` inclui. Na lista de blocos, `acaoAssinar('<nº>')` abre a janela de assinatura para o usuário digitar a senha. Conferir as assinaturas na página do bloco (clicar no nº). "Erro configurando atributo INFRA_RA na cache": repetir.
+- **Marcador e conclusão:** "Gerenciar Marcador" e `acaoRemover(...)` com `confirm` substituído; "Concluir Processo", `optSomenteConcluir`, Salvar. Prova: "Processo não possui andamentos abertos." Roteiro por JS na `vep-juntada-recursos-sei`.
+- **Voltar do editor:** o "voltar" do navegador pode cair em outro processo; navegar para `https://sei.tjrr.jus.br/sei/` e pesquisar.
 - Assinar e enviar no SEI são atos do usuário.
 
 ## Canaimé
