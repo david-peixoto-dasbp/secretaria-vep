@@ -1,11 +1,11 @@
 ---
-name: vep-sei-seeu-canaime
-description: Técnicas validadas para operar pelo Claude in Chrome o SEI do TJRR (criar e editar documentos), o SEEU (busca por CPF, juntada com upload, intimação, remessa, assinatura) e o Canaimé. Consultar antes de agir nesses sistemas.
+name: "vep-sei-seeu-canaime"
+description: "Técnicas validadas para operar pelo Chrome o SEI do TJRR, o SEEU (busca por CPF, juntada com upload, intimação, remessa, assinatura) e o Canaimé. Consultar antes de agir nesses sistemas."
 ---
 
 # Técnicas de tela: SEI, SEEU e Canaimé
 
-Validadas em 23/11/2026 no Chrome do trabalho. Complementa as regras de cada skill do cartório: esta skill diz **como** clicar, não **se** pode.
+Validadas em 23/11/2026 no Chrome do trabalho; ampliadas em 24/11/2026 (Multa Penal: remessas, reenvio do DJ e finalização da conclusão em lote). Complementa as regras de cada skill do cartório: esta skill diz **como** clicar, não **se** pode.
 
 ## Gerais
 
@@ -38,6 +38,18 @@ Validadas em 23/11/2026 no Chrome do trabalho. Complementa as regras de cada ski
 **Intimar Partes:** em "Partes - Executado", marcar o checkbox da linha do advogado (o ícone de informação mostra o nome; conferir), Prazo "Estipular em dias" e o número, clicar em Intimar. Gera "EXPEDIÇÃO DE INTIMAÇÃO" e "DISPONIBILIZADO NO DJ ELETRÔNICO".
 
 **Realizar Remessa ao MP:** rolar o diálogo, marcar "Enviar ao Ministério Público" (destino padrão: Promotoria de Execuções Penais de Boa Vista). Para a Finalidade, clicar no select, apertar Down e Enter: o clique na opção não pegou. As opções são CIÊNCIA, MANIFESTAÇÃO e RAZÕES/CONTRARRAZÕES. Preencher o prazo e clicar em "Realizar Remessa" no fim do diálogo.
+
+**Realizar Remessa pelo JS (modal `remessaAutos.do`):** o modal é um iframe; achar o frame pelo `location.pathname`. Checkboxes `input[name=tipoRemessa]` com value `ministerioPublico`, `defensoriaPublica`, `distribuidor`, `entidadeRemessa`. MP: `codFinalidadeRemessa` (2 CIÊNCIA, 5 MANIFESTAÇÃO, 7 RAZÕES/CONTRARRAZÕES), `prazo`, `tipoContagemPrazo` 2 = dias úteis. Defensoria: `codFinalidadeRemessaDP`, `prazoDP`, `tipoContagemPrazoDP` (vem desmarcado). Valor por `value` mais evento `change`; o checkbox habilita os campos. **Preencher outro bloco devolve o prazo do MP ao padrão:** digitar os prazos por último e reconferir antes de `remessaButton`. Prova em "MOVIMENTAÇÕES REALIZADAS" da tela Movimentar Processo.
+
+**Defesa cadastrada:** aba Partes, tabela Executado, coluna Advogados/Defensoria: "Parte sem advogado" ou "Defensoria Pública (Habilitada em ...)" = remessa à Defensoria; advogado = Intimar Partes.
+
+**Pendências da capa:** ler os pares `td.label`/célula vizinha. Não procurar "Vista ao Ministério Público" no texto inteiro da página, porque as movimentações antigas têm o mesmo texto.
+
+**Reenviar intimação com erro no DJ:** na linha "DISPONIBILIZADO NO DJ ELETRÔNICO Erro ao publicar intimação ... - Reenviar", clicar o link "Reenviar" (`/seeu/util/djen.do`, reenvioIntimacao). A capa recarrega sem mensagem; segundos depois surge a movimentação "A intimação enviada nesta data, estará disponível ... a partir do próximo dia útil" (prova).
+
+**Finalizar Conclusão Pendente** (só com ordem do usuário): tela Movimentar Processo, `input[name=extraButton]`; sem aviso; prova "Conclusão pendente finalizada com sucesso!".
+
+**Sessão compartilhada entre abas:** trocar de área numa aba troca em todas. Se o usuário estiver no SEEU em outra aba, conferir "Atuação:" na página antes de cada ato e perguntar antes de trocar de área.
 
 **Prova:** aba Movimentações, as primeiras linhas com seq., data e evento.
 
