@@ -34,6 +34,19 @@ Cumpre em lote o grupo "Conclusão urgente" da `vep-triagem-expedientes`. Valida
 
 Agrupadores usados: FALTA GRAVE E REGRESSÃO (regressão cautelar, fuga); DOMICILIAR E MONITORAÇÃO (domiciliar, laudo); SAÚDE (cirurgia, tratamento); LIVRAMENTO CONDICIONAL (revogação).
 
+## Recaptura e prisão em flagrante comunicadas por outro juízo (validado em 11/12/2026 no 5002813-21.2023.8.04.0001)
+
+Comunicação de outro tribunal (ex.: malote do TJAM com ofício, termo de custódia e certidão de cumprimento do mandado) é conclusão urgente pelo art. 14, III e VI, e art. 15 da Portaria. Antes do plano:
+
+1. Ler a última decisão: a de regressão cautelar costuma mandar "comunicada a recaptura, designar audiência de justificação". Perguntar ao usuário se agenda ou deixa para o juiz. Em 11/12/2026, com o preso em outro estado, a escolha foi deixar para o juiz, que decide entre videoconferência (art. 12) e recambiamento, e a certidão apontou a ordem.
+2. Processo arquivado provisoriamente aguardando captura: desarquivar primeiro (sem isso não há "Juntar Documento").
+3. Preso em outro estado: o Canaimé não tem registro atualizado. Por decisão do usuário, só certidão digitada informando a custódia (unidade e data), sem a certidão do Canaimé.
+4. Certidão (art. 15, I): data e meio da comunicação; data e local da prisão; número do mandado cumprido e seq. da expedição; crimes do flagrante e número dos autos; resultado da custódia (homologação, preventiva, medidas protetivas) e outros juízos comunicados, com número dos autos; situação no BNMP; e a ordem da última decisão sobre audiência. Anexos: a comunicação recebida e o RSPE.
+5. Cadastrar o evento PRISÃO/INÍCIO DE CUMPRIMENTO com tipo RECAPTURA/REINÍCIO DE CUMPRIMENTO na data da prisão, ligado a todos os processos criminais, e conferir o cálculo. Não alterar a data-base por conta da falta grave: isso fica para a decisão.
+6. Concluso urgente no agrupador FALTA GRAVE E REGRESSÃO.
+
+Técnicas de tela desse fluxo (upload pelo quadro, evento, concluso pelo menu da movimentação): `vep-sei-seeu-canaime`, "Fluxo pelo quadro".
+
 ## Entrega
 
 Tabela curta com processo, apenado, situação, destinatário e agrupador. Dizer quem assinou e apontar qualquer divergência do plano de imediato. Avisar que a certidão vai como imagem, sem texto selecionável.
