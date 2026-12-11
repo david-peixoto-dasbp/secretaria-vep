@@ -53,6 +53,14 @@ Validadas em 23/11/2026 no Chrome do trabalho; ampliadas em 24/11/2026 (Multa Pe
 
 **Prova:** aba Movimentações, as primeiras linhas com seq., data e evento.
 
+**Fluxo em página principal (validado em 25/11/2026 em 12 juntadas):**
+- Abrir a capa pela barra de endereço (`navigate`) em `visualizacaoProcesso.do?actionType=visualizar&numeroUnico=<20 dígitos>`: a sessão continua e `find` enxerga o file-input. Não abrir a raiz `/seeu/`: mostra a tela de login mesmo com a sessão viva. A Mesa do Analista aberta assim devolve "Erro geral".
+- RSPE: na capa, o endereço `emitirRelatorioSituacaoProcessualExecutoria` está no HTML; baixar com `fetch` e guardar em `sessionStorage` (base64) antes de clicar em Juntar Documento; na tela da juntada, recriar o `File` e pôr em `input[name=arquivosFile]` por `DataTransfer`. Apagar o `sessionStorage` no fim.
+- Juntada: `idTipoDocumento` = 3; depois de 2 s, `codTipoArquivo` = 37 e `descricaoTipoArquivo` = Certidão; botão `[id=digitarButton]` com valor "Digitar Texto"; `CKEDITOR.instances.conteudoEditor.setData`, Continuar, Salvar. Anexos: certidão carcerária pelo `file_upload` (tipo 134) e RSPE (tipo 139). Desmarcar a pendência de análise por último.
+- Assinar: `celularButton` por clique real; com janela de 551 px fica em cerca de (1255, 503), com 607 px em cerca de (1258, 560); conferir na screenshot. Prova: a tela "Movimentar Processo" com a JUNTADA.
+- Enviar Concluso na própria tela "Movimentar Processo": link cujo texto começa com "Enviar Concluso"; o diálogo `enviarConcluso.do` fica num frame (percorrer `window.frames`). Definir `codTipoConclusao`, `idAgrupador` e `idLogonResponsavel` (o SEEU às vezes traz outra magistrada) e só clicar em `enviarConclusoButton` depois de reler os três e o número do processo no diálogo. Prova: "MOVIMENTAÇÕES REALIZADAS ... CONCLUSOS PARA DECISÃO".
+- Sessão expirada: a capa volta com o título "A sessao expirou"; parar, notificar o usuário e esperar o login.
+
 ## SEI do TJRR
 
 - **Abrir processo:** campo "Pesquisar..." do topo (achar com `find`, porque a posição muda), número e Enter. O painel mostra "Processo aberto nas unidades".
@@ -69,6 +77,11 @@ Validadas em 23/11/2026 no Chrome do trabalho; ampliadas em 24/11/2026 (Multa Pe
 - Login em `canaime.com.br/sgp2rr/`, com reCAPTCHA (usuário). Pode aparecer anúncio sobreposto: botão "Fechar".
 - Pesquisa por NOME (sem acento) no campo ao lado do seletor e "Pesquisar". O resultado mostra ID, unidade e ala (zoom para ler).
 - Clicar no nome abre a ficha; "Certidão Carc." abre aba nova `areas/impressoes/UND_CertidaoCarceraria.php?id_cad_preso=<id>`. `get_page_text` lê a certidão inteira. Fechar a aba depois.
+- **Certidão em PDF por capturas (validado em 25/11/2026 em 8 processos, sem o computador do usuário ligado):**
+  1. Na aba da certidão: conferir nome e mãe com a capa do SEEU; anotar `document.documentElement.scrollHeight` (H); passar o mouse em (1300, 300) para o cursor não sair na imagem.
+  2. Para y = 0, 530, 1060... e um último em H menos 551 (scroll máximo): `scrollTo(0,y)` e `zoom` da região [0,0,716,551] com **scale 1**. Com scale menor, o arquivo salvo em disco também sai reduzido e não serve. Se o último salto deixar buraco (y anterior + 551 < H menos 551), tirar uma captura extra no meio.
+  3. Montar com `scripts/mk.sh NOME H y1 y2 ...` (variável CAPDIR = pasta onde o zoom salva as imagens). O script pega as últimas N imagens e **as ordena pela sobreposição de 21 px entre capturas vizinhas**, porque imagens do mesmo lote têm a mesma hora e a ordem por data embaralha as páginas (erro de 25/11/2026: CC do 0800544-60.2019 e do 0013017-72.2014 juntadas fora de ordem). Ele imprime a diferença em cada par: tudo perto de zero é a prova. Depois `scripts/cc.py` cola cada captura no seu y, corta páginas A4 em linhas brancas e salva em JPEG 88 (até cerca de 3 MB; o `file_upload` aceita até 3,8 MB).
+  4. Conferir a primeira e a última página (miniatura) antes de juntar.
 - A unidade "SAÍDA" na lista indica que a pessoa saiu do sistema. O histórico da certidão diz para onde foi.
 
 ## PROJUDI
