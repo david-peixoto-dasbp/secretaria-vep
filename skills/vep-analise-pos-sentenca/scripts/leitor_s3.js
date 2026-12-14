@@ -92,7 +92,9 @@ if (!window.recOn) { window.addEventListener('message', e => { const d = e.data 
 window.confere = k => { const [n, si] = k.split('|'); const t = TXS[k] || ''; return t.indexOf('[' + si + ']') >= 0 || /^\(sem texto\)$/.test(t); };
 // trabalhador w lê o iframe w do SEEU
 window.runW = async w => {
-  window.statsW = window.statsW || {}; statsW[w] = { ok: 0, err: 0, none: 0 }; let prev = null;
+  window.statsW = window.statsW || {}; statsW[w] = { ok: 0, err: 0, none: 0 };
+  // começa do endereço atual do iframe: sem isso a primeira leitura pega o PDF anterior
+  let prev = null; try { prev = opener.frames[0].frames[w].location.href; } catch (e) {}
   while (!window.stopW) {
     const r = await new Promise(res => { const to = setTimeout(() => { window.removeEventListener('message', h); res({ kind: 'none' }); }, 25000); const h = e => { const d = e.data || {}; if ((d.kind === 'go' || d.kind === 'none') && d.w === w) { clearTimeout(to); window.removeEventListener('message', h); res(d); } }; window.addEventListener('message', h); opener.postMessage({ kind: 'next', w }, '*'); });
     if (r.kind === 'none') { statsW[w].none++; await sleep(3000); continue; }

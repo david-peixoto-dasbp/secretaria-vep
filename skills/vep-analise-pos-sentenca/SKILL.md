@@ -5,9 +5,9 @@ description: "Analisa no SEEU da VEP de Boa Vista/RR, sem alterar nada, processo
 
 # Análise pós-sentença: processos aptos ao arquivamento
 
-Usar quando o usuário mandar uma lista de processos com sentença de extinção (cumprimento, indulto, prescrição, óbito), por exemplo o relatório "Processos extintos aguardando arquivamento" da Mesa do Analista, e pedir os que podem ser arquivados. Versão 0.1, validada em 14/12/2026 com 100 processos do Regime Aberto: 35 aptos.
+Usar quando o usuário mandar uma lista de processos com sentença de extinção (cumprimento, indulto, prescrição, óbito), por exemplo o relatório "Processos extintos aguardando arquivamento" da Mesa do Analista, e pedir os que podem ser arquivados. Versão 0.2, validada em 14/12/2026 com 100 processos do Regime Aberto: 35 aptos.
 
-**Somente leitura.** Arquivar, juntar comprovante do TRE ou praticar qualquer ato é outra etapa, com plano, aprovação por leva e prova (Res. CNJ 615/2025).
+**A análise é somente leitura.** Arquivar, juntar comprovante do TRE ou praticar qualquer ato é outra etapa, com plano, aprovação por leva e prova (Res. CNJ 615/2025); ver "Arquivamento".
 
 ## Regras
 
@@ -23,7 +23,9 @@ O processo só é apto se passar nos cinco itens.
 
 ### 1. Sentença
 
-Achar a última movimentação de magistrado com arquivo do tipo EXTINTA A PUNIBILIDADE, PRESCRIÇÃO ou INDULTO. Ler o dispositivo e anotar o que ela manda além do padrão (o padrão: adequar o BNMP, cópia ao DESIPE e à unidade, exclusão do SNPI, INFODIP, baixa de mandados certificando, guia de PRD para a VEPEMA, aviso ao MP sobre a multa, arquivamento ao final). Exemplos de ordens a mais: reinício do cumprimento no SEEU, cadastro do patrono, Certidão de Extinção por Morte no BNMP, sentença a termo.
+Achar a última movimentação de magistrado com arquivo do tipo EXTINTA A PUNIBILIDADE, PRESCRIÇÃO ou INDULTO. Ler o dispositivo e anotar o que ela manda além do padrão (o padrão: adequar o BNMP, cópia ao DESIPE e à unidade, exclusão do SNPI, INFODIP, baixa de mandados certificando, guia de PRD para a VEPEMA, aviso ao MP sobre a multa, arquivamento ao final). Exemplos de ordens a mais: reinício do cumprimento no SEEU, cadastro do patrono, Certidão de Extinção por Morte no BNMP, sentença a termo; na prescrição, "Comunique-se ao cartório distribuidor e aos órgãos de registro" (exige remessa ao distribuidor); no indulto, "Expeça-se certidão de extinção da punibilidade para os fins de direito"; cópia à Superintendência da Polícia Federal; cópia ao DESIPE **e** à unidade (remessa só à unidade não basta).
+
+**Extinção total ou parcial.** Conferir na capa se todas as ações penais ficaram extintas: o HTML da capa traz o array `tree = [...]` com linhas "Processo Criminal NNNN(Extinto)" ou "(Indultado)"; ação penal sem esse rótulo continua ativa. Conferir também as abas de incidentes pendentes e de mandados (todos revogados ou cumpridos). Achado 1000656-54.2024: o indulto alcançou só o furto, a pena do art. 306 do CTB e a substitutiva seguiram ativas; não arquivar. Ação penal extinta por decisão anterior (ex.: indulto de outra ação) também precisa do seu comprovante do TRE (achado 1000242-61.2021).
 
 ### 2. Intimação das partes
 
@@ -54,6 +56,8 @@ São pendência (o processo não é apto):
 - Pedido de parte sem resposta.
 - Ordem da sentença não cumprida: Certidão de Extinção por Morte no BNMP no óbito (achado 0014083-24.2013); sentença **a termo**, que exige certidão de ausência de fato superveniente no termo antes de qualquer expedição (achado 2000216-36.2024); força de alvará com o apenado preso sem certidão de cumprimento; reinício do cumprimento ou cadastro do patrono quando mandados.
 - Certidão interna que registre pendência (ex.: "AGUARDANDO expedição de alvará de soltura", achado 1001028-03.2024).
+
+- Intimação com status "Decurso de prazo" ainda não analisado na aba de prazos: o SEEU recusa o arquivamento ("O processo possui Intimação em decurso de prazo"). O decurso conta para o item 3, mas o processo só arquiva depois da análise do decurso.
 
 Não são pendência: ofício do DESIPE ou da unidade que só comunica o repasse ou o cumprimento; certidão carcerária com "ALVARÁ DE SOLTURA" ou "EM CUMPRIMENTO DE PENA"; relatório de situação carcerária, atestado de pena e Oráculo; ciência das partes; comprovante de devolução de mandado antigo; certidão de atendimento no balcão; certidão "AGUARDA arquivamento".
 
@@ -98,8 +102,12 @@ Cada processo em um grupo só, o do maior impedimento, com os demais na observa�
 4. Não publicar a lista como página: dados de apenados.
 5. Fechar oferecendo o plano da leva de arquivamento.
 
-## Depois da análise (não validado)
+## Arquivamento (validado em 14/12/2026)
 
-- Arquivamento em levas, cada uma com o "faça" do usuário. Antes de cada ato, reabrir o processo (pode ter andado). Arquivar pelo menu "..." da movimentação (ver `vep-sei-seeu-canaime`); prova: "ARQUIVADO DEFINITIVAMENTE".
+- Em levas, com o "faça" do usuário. Reconferir antes: movimentações novas, ações penais da árvore, incidentes pendentes, mandados e ordens específicas da sentença.
+- **Um processo por chamada, e o número só no comando de execução.** Nunca definir a função e chamar no mesmo script durante testes: em 14/12/2026 um teste arquivou por engano o 1000140-44.2018, que estava fora da leva (remessa ao DESIPE pendente).
+- Capa no `userMainFrame`; substituir `alert` e `confirm`; menu "...": linha de `table.contextMenu` com `ARQUIVAR_PROCESSO` no `onclick`. O diálogo (`processoArquivamento.do`) fica num iframe: rádio `arquivamentoDefinitivo` = `true` (Definitivo; `arqCaptura` é Provisório), `motivoArquivamento` (1 Extinção da Punibilidade, 2 Absolvição, 3 Cumprimento de Pena, 4 Extinção da Punibilidade por Morte, 5 Arquivamento Manual sem Comunicação com o BNMP3) e `arquivarButton` (clique por JS funciona).
+- Prova: movimento "ARQUIVADO DEFINITIVAMENTE" e "Status: ARQUIVADO" na capa. Pode surgir o aviso do Provimento CNJ 61/2017 (parte sem CPF): não impede.
+- Se o SEEU avisar "Intimação em decurso de prazo", o diálogo não abre: separar o processo e levar ao usuário.
 - Comprovante do TRE de outro apenado: perguntar ao usuário se certifica o equívoco ou invalida o movimento, e juntar o comprovante certo.
 - Estrangeiro: sugerir certidão de dispensa do INFODIP com a nacionalidade e a peça que a comprova.
