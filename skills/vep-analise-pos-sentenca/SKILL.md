@@ -86,6 +86,8 @@ Scripts em `scripts/`. Técnicas de base na `vep-triagem-expedientes` e na `vep-
 3. Na aba do leitor: `opener.postMessage({kind:'capas', list:[...]}, '*')` e depois `stopW=false; runW(0); runW(1); runW(2)`. Tempo real: 100 capas em cerca de 5 minutos e 450 documentos em cerca de 6 minutos.
 4. Rodar `analise_pos_sentenca.js` na aba do leitor: `linhaPos(n)` dá o resumo de cada processo; `exportD(n)` com `blocos()` dá a leitura de cada movimento e peça. Ler tudo antes de classificar.
 
+Variante validada em 14/12/2026 (16 processos, 87 PDFs em cerca de 1 minuto): 20 iframes no quadro "blank"; o leitor pede cada lote por `postMessage({kind:'loadb',start})`, o lado do SEEU carrega os 20 endereços e responde `loadedb` com as chaves (processo|seq|i) depois de 7 s; o leitor lê os 20 e pede o próximo lote. Conferir em cada texto o número do processo.
+
 Cuidados:
 - **O Chrome pode pôr a aba do SEEU para dormir** e trocar o id dela: tudo que estava na página some. Por isso os dados ficam na aba do leitor e no `localStorage`. Se acontecer: abrir aba nova no SEEU, logar, rodar `seeu_lado.js`, abrir novo leitor (o `localStorage` é o mesmo) e enfileirar só o que faltou.
 - O texto de cada peça deve trazer o carimbo "[seq.N]" e o número do processo; o leitor marca as que não trazem. O primeiro documento de um trabalhador pode vir trocado (PDF anterior no iframe): reler. Peças da Defensoria não trazem o carimbo: conferir pelo conteúdo.
