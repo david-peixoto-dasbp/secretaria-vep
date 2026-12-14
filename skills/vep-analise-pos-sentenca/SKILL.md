@@ -19,7 +19,7 @@ Usar quando o usuário mandar uma lista de processos com sentença de extinção
 
 ## O que conferir em cada processo
 
-O processo só é apto se passar nos cinco itens.
+O processo só é apto se passar nos seis itens.
 
 ### 1. Sentença
 
@@ -49,7 +49,15 @@ Achar a última movimentação de magistrado com arquivo do tipo EXTINTA A PUNIB
 - **Dispensa: óbito e estrangeiro** (ordem do usuário). Estrangeiro só com prova da nacionalidade: comprovante, guia, sentença condenatória (primeira juntada do processo) ou certidão carcerária ("Origem: CARACAS / ... / VENEZUELA"). Nome hispânico não basta (achado: César Alberto González, natural de Boa Vista). A certidão de dispensa deve citar o motivo certo (achado 1000517-49.2017: óbito de brasileiro certificado como "estrangeiro" e com o Provimento CRE/RR 02/2015, revogado pelo Provimento TRE-RR 2/2022).
 - Pedido de parte sobre o TRE (Defensoria pedindo a comunicação, MP apontando comprovante errado) fica atendido só com o comprovante certo juntado.
 
-### 5. Nenhuma pendência
+### 5. Remessa à unidade prisional e ao DESIPE
+
+Ordem do usuário (14/12/2026): conferir sempre a remessa à unidade prisional.
+- Procurar, depois da sentença, "REMETIDOS OS AUTOS PARA DEPEN" com o nome da unidade (Casa de Albergado Prof. Araceli Souto Maior, Cadeia Pública de Boa Vista Masculino ou Feminino, PAMC etc.) e, quando a sentença mandar, a do DESIPE ("Departamento do Sistema Penitenciário - DESIPE"). Uma não supre a outra.
+- A unidade é aquela onde o apenado está ou estava (capa, último evento de prisão, certidão carcerária). Remessa à unidade feita antes da sentença, por outra decisão, não conta (achado 1000585-81.2026: remessa à Casa do Albergado no mov. 73, sentença no mov. 78, depois só o DESIPE).
+- Achados de 14/12/2026, todos com a sentença mandando as duas remessas: 1000201-31.2020 e 1000585-81.2026 só com o DESIPE; 1000140-44.2018 só com a Cadeia Pública. Sentença que manda só "Comunique-se ao estabelecimento prisional" dispensa o DESIPE (1001813-96.2023).
+- Ler o dispositivo, não o tipo do movimento: o 1000585-81.2026 foi lançado como "EXTINTA A PUNIBILIDADE POR CUMPRIMENTO DA PENA", mas a sentença é de prescrição (art. 107, IV, do CP). O motivo do arquivamento segue o dispositivo.
+
+### 6. Nenhuma pendência
 
 São pendência (o processo não é apto):
 - CONCLUSOS sem decisão posterior; agravo (petição, razões, contrarrazões); acórdão juntado depois da sentença (cadastro pela `vep-acordao`, mesmo desprovido); guia nova juntada depois da sentença; decisão posterior à sentença com prazo correndo; processo desarquivado com ato novo.
@@ -88,7 +96,7 @@ Cada processo em um grupo só, o do maior impedimento, com os demais na observa�
 
 | Grupo | Quando |
 |---|---|
-| 1. Apto ao arquivamento | Passou nos cinco itens |
+| 1. Apto ao arquivamento | Passou nos seis itens |
 | 2. Comunicação ao TRE pendente | Comprovante ausente, de outro apenado, sem uma das ações penais ou com ação penal diferente |
 | 3. Outra pendência da Secretaria | Defensoria não intimada por remessa, BNMP no óbito, certidão da sentença a termo, acórdão a cadastrar, certidão interna de pendência, pedido sem resposta |
 | 4. Aguardar | Prazo vence hoje ou depois; remessa em prazo |
