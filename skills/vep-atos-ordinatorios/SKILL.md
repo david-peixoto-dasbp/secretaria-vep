@@ -95,6 +95,7 @@ Exemplos de 26/11/2026: data da prisão um dia depois do APF (1001595-05.2022 e 
 
 ## Técnicas de tela
 
+- **Remessa sempre pelo evento do documento** (padrão do usuário, 15/12/2026): abrir Realizar Remessa pelo menu "..." da movimentação que traz o documento de que o destinatário deve ter ciência (decisão, sentença, certidão ou atestado juntado), nunca por evento sem documento, como "ATO ORDINATÓRIO PRATICADO Incidente N - ... cadastrado". Vale para MP, Defensoria e, sobretudo, para a unidade prisional. Na remição, a remessa sai da linha da decisão, não do cadastro do incidente. Prova: a movimentação da remessa traz "Referente ao evento <documento> (seq. N)".
 - Ações da movimentação: procurar `[onclick*="'REALIZAR_REMESSA'"]`, `'INTIMAR_PARTES'` ou `'ENVIAR_CONCLUSO'` e executar o `onclick`; abrem em modal (iframe dentro do frame da capa). Conferir o número do processo no modal.
 - **Remessa** (`remessaAutos.do`): checkboxes `tipoRemessa` só por clique real (coordenada = posição CSS x `devicePixelRatio`, medir de novo após `scrollIntoView`); MP `codFinalidadeRemessa` (2 CIÊNCIA, 5 MANIFESTAÇÃO; RAZÕES/CONTRARRAZÕES pelo texto da opção); Defensoria `codFinalidadeRemessaDP`; `orientacoes`; prazos por último (`prazo`, `prazoDP`); Realizar Remessa.
 - **Intimação** (`intimacao.do`): em Partes - Executado, caixa Advogado (`idPartesProcessoIFAdvogado`, clique real), `prazoPartesPassivas`, Intimar.
