@@ -44,18 +44,20 @@ Versão 0.1, validada de 14 a 16/12/2026 em cerca de 40 e-mails (respostas a of�
 | Certidão de objeto e pé, processo de outra vara (VEPEMA) | Responder com cópia à vara competente |
 | Pedido de Corregedoria, PGE, outro tribunal | Responder com o que foi pedido (chaves de validação, documentos) e certificar no processo |
 | Óbito, saúde, segurança | Verificar se já foi juntado; se não, juntada e conclusão urgente |
+| Requisição de pagamento de perito (formulário do Edital de Credenciamento) | Encaminhar o e-mail ao Gabinete (vepgab@tjrr.jus.br), sem juntar nem responder (usuário, 16/12/2026). O formulário atesta gratuidade: não assinar quando a parte depositou os honorários |
 
 ## Fase 2: execução (depois do "faça")
 
 1. **Juntada no SEEU** (fluxo da `vep-sei-seeu-canaime`): `idTipoDocumento` 176 RESPOSTA DE OFÍCIO, 3 CERTIDÃO ou 162 DOCUMENTO; descrição do arquivo em `tipos` (125 Resposta de Ofício, 10053 Ofício de Outros Órgãos, 117 Documentos Diversos, 33 Termo de Audiência, 10343 Entrevista de Custódia, 39 Decisão). Sigilo: último checkbox da linha. Desmarcar `ckbsGerarPendenciaAnlaiseJuntada` por último. "Só junta" do usuário = sem certidão.
 2. **Remessas** pela própria tela Movimentar Processo (`remessaAutos.do`), com prazo e finalidade da decisão (Portaria, art. 6º: 5 dias; Defensoria em dobro).
-3. **SEI:** documento externo (tipo, data, número, Nato-digital, Público, arquivo); marcador; Enviar Processo ao VEP-GAB sem manter aberto. A assinatura de documento interno (certidão, ofício) é do usuário.
-4. **Resposta ao remetente:** "Responder" no próprio fio, no endereço de resposta do e-mail. Texto curto: "Acuso o recebimento do Ofício nº ..., referente a ..., que foi juntado aos autos nº ... (seq. N)" ou "incluído no processo SEI nº ... e encaminhado ao Gabinete". Assinar como Diretor de Secretaria. **Evitar a palavra "anexo"** (o Gmail pergunta se esqueceu o arquivo; se perguntar, Enter envia).
-5. **Prova:** seq. da juntada e das remessas, nº dos documentos SEI, "Mensagem enviada". Marcar o e-mail como lido e atualizar o registro.
+3. **Encaminhar ao Gabinete:** quando o usuário mandar só encaminhar, usar "Encaminhar" no fio para vepgab@tjrr.jus.br (aparece como "Gabinete da Vara de Execução Penal TJRR"), sem texto, com os anexos; marcar o e-mail como lido.
+4. **SEI:** documento externo (tipo, data, número, Nato-digital, Público, arquivo); marcador; Enviar Processo ao VEP-GAB sem manter aberto. A assinatura de documento interno (certidão, ofício) é do usuário.
+5. **Resposta ao remetente:** "Responder" no próprio fio, no endereço de resposta do e-mail. Texto curto: "Acuso o recebimento do Ofício nº ..., referente a ..., que foi juntado aos autos nº ... (seq. N)" ou "incluído no processo SEI nº ... e encaminhado ao Gabinete". Assinar como Diretor de Secretaria. **Evitar a palavra "anexo"** (o Gmail pergunta se esqueceu o arquivo; se perguntar, Enter envia).
+6. **Prova:** seq. da juntada e das remessas, nº dos documentos SEI, "Mensagem enviada". Marcar o e-mail como lido e atualizar o registro.
 
 ## Técnicas de tela
 
-- **Gmail:** linhas `tr.zA` (não lida: `zE`), assunto em `.bog`. Clique por JS em linha logo após carregar às vezes falha: esperar em laço e usar clique real. Botões da barra: localizar pelo `aria-label` a cada vez (lido/não lido; o vizinho é "Suspender"). Antes de digitar a resposta, **clicar dentro do corpo**, senão o texto se perde. Enviar: `div[role=button]` cujo rótulo começa com "Enviar".
+- **Gmail:** linhas `tr.zA` (não lida: `zE`), assunto em `.bog`. Clique por JS em linha logo após carregar às vezes falha: esperar em laço e usar clique real. Antes de clicar numa linha, recalcular a posição logo antes do clique (a lista se desloca e abre o e-mail vizinho; se abrir o errado, voltá-lo a não lido). Só digitar depois de conferir na screenshot que o campo da mensagem abriu: se a digitação cair na lista, podem disparar atalhos do Gmail. Botões da barra: localizar pelo `aria-label` a cada vez (lido/não lido; o vizinho é "Suspender"). Antes de digitar a resposta, **clicar dentro do corpo**, senão o texto se perde. Enviar: `div[role=button]` cujo rótulo começa com "Enviar".
 - **Anexo do Gmail para SEEU ou SEI** (sem baixar no computador do usuário):
   1. No Gmail, pegar a URL de download do anexo, trocar `disp=safe` por `disp=inline` e fazer `fetch` com credenciais para obter a URL final em `mail-attachment.googleusercontent.com`. **Essas URLs expiram em minutos: usar logo.** Navegar para URL com `disp=safe` baixa o arquivo no computador do usuário; se acontecer, avisar.
   2. Navegar para a primeira URL com `#vep=<lista JSON>`; nessa página, `fetch` de todas e base64 em `window.name`.
