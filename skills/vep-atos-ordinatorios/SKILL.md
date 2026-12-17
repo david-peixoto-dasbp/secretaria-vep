@@ -77,7 +77,7 @@ Exemplos de 26/11/2026: data da prisão um dia depois do APF (1001595-05.2022 e 
 |---|---|
 | "Erro ao publicar intimação ... Reenviar" | Clicar Reenviar pelo caminho relativo (`/seeu/util/djen.do?...`); a tela não confirma: pedir ao usuário que confira no dia seguinte. Se a parte já se manifestou depois, avisar que o reenvio pode ser dispensado |
 | Extinção da punibilidade cumprida (ciências, BNMP, alvará) | Decorridos os prazos, certificar o trânsito e arquivar; desativar lembretes obsoletos |
-| Progressão ao aberto cumprida | Depois do decurso de intimações e remessas (o SEEU impede antes), redistribuir ao Regime Aberto |
+| Progressão ao aberto cumprida | Depois do decurso de intimações e remessas (o SEEU impede antes), redistribuir ao Regime Aberto pelo "..." da decisão, com certidão (decisão, alvará, ciências e decursos com mov.), motivo Alteração de Competência do Órgão; passo a passo em `vep-sei-seeu-canaime` (validado em 17/12/2026) |
 | Lembrete obsoleto na capa (ex.: "Juntar mandado de prisão" de anos atrás) | Desativar, citando no relatório |
 | Mandado no BNMP com dado errado (número do processo) | Certidão do erro e retificação no BNMP (art. 29); se exigir assinatura do juiz, concluir |
 | Data de prisão cadastrada diferente do APF juntado | Com pedido de parte: item K. Erro constatado de ofício: conferir o documento, retificar o evento e certificar |

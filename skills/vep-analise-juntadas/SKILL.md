@@ -76,7 +76,7 @@ Cada processo vai para um grupo só, o da providência mais urgente; as demais f
 
 ## Fase 5. Encerramento
 
-1. Baixar a pendência de análise de cada juntada tratada, se o usuário aprovar (validar o caminho no primeiro uso e registrar aqui).
+1. Baixar a pendência de análise de cada juntada tratada, se o usuário aprovar: tela Análise de Juntadas, filtro pelo processo, marcar as linhas e "Dispensar" (validado em 17/12/2026; técnica em `vep-sei-seeu-canaime`). Ciência, decurso e "Dispensa de Juntada" da Defensoria só se dispensam depois de lido o teor: parecer do MP com pedido ou agravo não é ciência. Decurso de intimação sem manifestação: "Dispensar" na análise de decurso.
 2. Relatório final: atos com sequenciais, parados com motivo, o que fica com o usuário, inconsistências de cálculo, pendências de análise criadas pelo SEEU.
 3. Limpar dados da memória da página e fechar as abas criadas.
 4. Lição nova de campo: propor melhoria na skill (`propose_skills`) e salvar no repositório da Secretaria.
