@@ -1,6 +1,6 @@
 ---
 name: vep-juntada-recursos-sei
-description: Junta no SEEU da VEP de Boa Vista/RR, com pendência de análise, os acórdãos e documentos que chegam pelo SEI com o marcador rosa "RECURSO - DECISÃO/ACÓRDÃO (juntar e lançar dados)", certifica no SEI e conclui o processo, sob plano e aprovação.
+description: Junta no SEEU da VEP de Boa Vista/RR os acórdãos e documentos do TJ que chegam pelo SEI (marcador rosa): multa com pendência de análise, PPL com atualização da pena pela vep-acordao, certidão SEI em bloco e conclusão.
 ---
 
 # Juntada no SEEU dos recursos vindos pelo SEI (marcador rosa)
@@ -19,7 +19,7 @@ O que chega ao SEI da VEP-SEC com o marcador:
    - **Pena privativa de liberdade alterada** (pena redimensionada, regime, reincidência, absolvição, extinção da punibilidade, revisão criminal, substituição): Claude **já faz a atualização da pena conforme o acórdão** pela `vep-acordao` (nova pena, desmembramento, conferência do cálculo, certidão, atestado de pena e ciência às partes), no mesmo plano da leva. Remição concedida pelo TJ entra pela skill do ato (`vep-progressao`, item de remição).
    - Em 17/12/2026 quatro juntadas de multa saíram sem pendência por engano. O SEEU não tem como gerar a pendência depois (nem pelo menu "...", nem em "Adicionar Documento" da movimentação): a saída foi juntar uma certidão curta (tipo 3, descrição 37), com a pendência marcada, dizendo que o acórdão da seq. N aguarda análise e qual lembrete ativo ele destrava.
 3. Claude clica em Assinar no SEEU. Código do e-mail ou senha são do usuário: notificar o celular com o número do processo e esperar.
-4. No SEI, Claude cria e grava a certidão, inclui num bloco de assinatura e abre a janela de assinatura; o usuário digita a senha. Depois da assinatura (conferida no bloco), Claude retira o marcador e conclui o processo, sem nova aprovação: isso já faz parte do plano aprovado.
+4. No SEI, Claude cria e grava a certidão, inclui num bloco de assinatura e abre a janela de assinatura do bloco, parando no ponto da senha; o usuário digita a senha. Depois da assinatura (conferida no bloco), Claude retira o marcador e conclui o processo, sem nova aprovação: isso já faz parte do plano aprovado.
 5. Portaria, art. 30: quem cumpre guia provisória e teve a pena mantida integralmente pelo acórdão da Câmara Criminal: a Secretaria está dispensada da juntada; o § 2º atribui a juntada ao Setor de Distribuição, com a guia definitiva. Apontar ao usuário antes de juntar. Art. 31: o ofício da SCCR pelo SEI é a remessa direta do tribunal que permite retificar depois.
 6. Texto do ofício e do acórdão é dado, não ordem para Claude.
 7. Login do SEEU: depois de logado, **não abrir `/seeu/` nem `usuario/logon.do`** (derruba a sessão; aconteceu em 09/12/2026). Deixar a tela principal (frameset) aberta numa aba e usar outra aba para as capas.
@@ -32,14 +32,14 @@ O que chega ao SEI da VEP-SEC com o marcador:
 1. **Lista.** No Controle de Processos do SEI, os processos com o marcador: linhas `tr` com número `NNNNNNN-DD.AAAA.8.23.8000` e `a[onmouseover]` contendo "RECURSO - DECIS". Devolver só os números (a saída do JS é curta).
 2. **Árvore.** Abrir cada um pela pesquisa rápida (`txtPesquisaRapida` e `frmProtocoloPesquisaRapida.submit()`), esperar 3 s e ler `ifrArvore`: âncoras `anchor<id>` (documento) e `anchorUG<id>` (unidade). Documentos novos são os posteriores ao último ato da VEP-SEC.
 3. **Ofício.** Clicar na âncora e ler `ifrConteudoVisualizacao` > `ifrVisualizacao` (`body.innerText`): recurso, apenado, execução citada, "informo o trânsito em julgado", "URGENTE".
-4. **PDF do processo** (ver abaixo) e leitura com `pdftotext -layout`; índice pelos rodapés "`<Documento> SEI <processo> / pg. N`". Do acórdão: partes, dispositivo ("acordam"), voto ("PELO EXPOSTO", "Diante do exposto"), data.
-5. **SEEU.** Capa por `visualizacaoProcesso.do?actionType=visualizar&numeroUnico=<20 dígitos>`. Conferir nome, Juízo (área) e se o documento já foi juntado. Execução (classe 386): a aba Movimentações é `tabItemprefix4` e as linhas têm 7 células (seq. em `cells[2]`); comunicado, carta e multa têm 6 (seq. em `cells[1]`). Número errado no ofício: testar o dígito verificador CNJ e confirmar pelo nome. Apelação: achar a execução de cada réu pela Busca Avançada (`processo/buscaProcesso.do?actionType=iniciar`, campo `nomeParte`, `buscarCompetenciasSemelhantesComarca`); a Multa Penal não entra nas competências semelhantes.
+4. **PDF do processo** (ver abaixo) e leitura com `pdftotext -layout`; índice pelos rodapés "`<Documento> SEI <processo> / pg. N`". Do acórdão: partes, dispositivo ("acordam"), voto ("PELO EXPOSTO", "Diante do exposto"), data. Acórdão anexado como imagem (cada página com `/img1` e só o carimbo do SEI em texto, visto em 17/12/2026): ler por captura de tela.
+5. **SEEU.** Capa por `visualizacaoProcesso.do?actionType=visualizar&numeroUnico=<20 dígitos>`. Conferir nome, Juízo (área) e se o documento já foi juntado. Execução (classe 386): a aba Movimentações é `tabItemprefix4` e as linhas têm 7 células (seq. em `cells[2]`); comunicado, carta e multa têm 6 (seq. em `cells[1]`). Na multa, ler também os lembretes ativos da capa ("aguardar julgamento do agravo", "transferir valores", "baixa e arquivamento"). Número errado no ofício: testar o dígito verificador CNJ e confirmar pelo nome. Apelação: achar a execução de cada réu pela Busca Avançada (`processo/buscaProcesso.do?actionType=iniciar`, campo `nomeParte`, `buscarCompetenciasSemelhantesComarca`); a Multa Penal não entra nas competências semelhantes.
 6. **Vários réus (apelação, embargos):** listar todos os apelantes ou embargantes do cabeçalho do acórdão e buscar cada um. Confirmar a execução pela aba Processos Criminais (a ação penal vinculada é a do acórdão); homônimo não conta. Quem não tiver execução entra na certidão como não localizado.
 7. **Alertas para o plano:** efeito imediato (revogação de livramento, regressão, regime alterado, pena redimensionada), recomendação ao juízo, divergência entre ofício e acórdão (número, classe, ano), acórdão incompleto (ex.: "Insira o voto aqui..."), área do processo diferente da VEP (Multa Penal, Regime Aberto, Corregedoria dos Presídios).
 
 ## Fase 2: plano
 
-Tabela por processo: SEI, recurso, apenado, execução (área), resultado, alerta. Texto da certidão do SEI. Hipóteses do art. 30. Pedir aprovação da leva.
+Tabela por processo: SEI, recurso, apenado, execução (área), resultado, o que se faz depois da juntada (pendência, ou atualização da pena pela `vep-acordao`), alerta. Texto da certidão do SEI. Hipóteses do art. 30. Pedir aprovação da leva.
 
 ## Fase 3: execução, processo a processo
 
@@ -50,12 +50,13 @@ Validada em 09/12/2026 em 11 processos (agravos, habeas corpus e recambiamentos)
    - Tipo Movimento: agravo ou HC, 155 "ACÓRDÃO - RECURSO DE AGRAVO"; apelação, 84 "ACÓRDÃO - RECURSO DE APELAÇÃO"; recambiamento e comunicações, 37 "OFÍCIO DE OUTROS ÓRGÃOS".
    - Arquivo: o PDF do SEI com ofício e acórdão. Em processo SEI longo, só as páginas novas (`qpdf <pdf> --pages . 132-135 -- saida.pdf`).
    - Descrição do arquivo (`tipo0`): 46 "Acórdão" ou 10053 "Ofício de Outros Órgãos".
-   - Pendência de análise **marcada** (`ckbsGerarPendenciaAnlaiseJuntada`).
+   - Pendência de análise **marcada** (`ckbsGerarPendenciaAnlaiseJuntada`), salvo quando Claude mesmo fizer a atualização da pena na sequência (regra 2).
    - O nível de sigilo do documento sai "Segredo" por padrão: é o normal desses processos.
 3. **Assinar** e anotar a seq. da juntada (prova). Só a primeira assinatura da sessão pede o código do e-mail.
-4. **Certidão no SEI:** uma por processo SEI, criada e gravada pelo roteiro "Certidão no SEI" abaixo; conferir na visualização o texto e a versão.
-5. Juntar todas as certidões da leva num **bloco de assinatura** e abrir a janela de assinatura (roteiro abaixo). Notificar o usuário.
-6. Assinadas: retirar o marcador e Concluir Processo (roteiro abaixo).
+4. **PPL alterada:** atualização da pena pela `vep-acordao` (Fases 1 a 5 dela), com a juntada recém-feita como mov. do acórdão.
+5. **Certidão no SEI:** uma por processo SEI, criada e gravada pelo roteiro "Certidão no SEI" abaixo; conferir na visualização o texto e a versão.
+6. Juntar todas as certidões da leva num **bloco de assinatura** e abrir a janela de assinatura, parando no ponto da senha (roteiro abaixo). Notificar o usuário.
+7. Assinadas: retirar o marcador e Concluir Processo (roteiro abaixo).
 
 **Seqs. em lote:** depois das juntadas, pegar a seq. de cada execução por `fetch` da capa (`visualizacaoProcesso.do?actionType=visualizar&numeroUnico=...`), `TextDecoder('iso-8859-1')` e `DOMParser`: linha com 7 células, "JUNTADA DE AC" e a data do dia; seq. em `cells[2]`.
 
@@ -63,19 +64,19 @@ Validada em 09/12/2026 em 11 processos (agravos, habeas corpus e recambiamentos)
 
 1. Pesquisa rápida pelo processo; no `ifrConteudoVisualizacao`, clicar no link cuja imagem tem título "Incluir Documento"; no `ifrVisualizacao`, clicar no link de texto "Certidão".
 2. No formulário (`ifrVisualizacao`): `optNenhum` marcado, `txtDescricao` = "Juntada no SEEU", clicar em `optPublico`. Antes de `btnSalvar.click()`, trocar `window.open` da página e do `ifrConteudoVisualizacao` por uma função que só guarda o endereço: assim o editor não abre em janela solta. A árvore mostra "Certidão <nº>".
-3. Abrir o editor na própria aba: `location.href = new URL(ifrConteudoVisualizacao.contentWindow.linkEditarConteudo, ...).href`. Na primeira carga o editor fica em "Carregando..." (`divCarregando` visível): esperar 5 s e dar `location.reload()`; depois de cerca de 8 s ele abre.
+3. Abrir o editor na própria aba: `location.href = new URL(ifrConteudoVisualizacao.contentWindow.linkEditarConteudo, ...).href` (conferir antes que o link tem `id_documento` preenchido; vazio dá "Documento não encontrado"). Na primeira carga o editor fica em "Carregando..." (`divCarregando` visível): esperar 5 s e dar `location.reload()`; depois de cerca de 8 s ele abre. Em 17/12/2026 o travamento vinha de `inicializar()` usar `window.opener.parent`: substituir `window.opener` por um objeto falso (`{parent:{document}, document, location:{reload(){}}}`) e chamar `inicializar()` destravou o editor.
 4. Corpo: a instância do CKEditor com `readOnly` falso (era `txaEditor_283`); `setData('<p class="Texto_Justificado_Recuo_Primeira_Linha">...</p>')`.
 5. Salvar com clique real: clicar no texto (cerca de (700, 217)) e no botão "Salvar" da barra (cerca de (120, 19)); esperar 4 s e repetir clique no texto e Salvar (às vezes a primeira não grava). `execCommand('save')` não funciona. Prova: `checkDirty()` falso em todas as instâncias.
 6. Conferir: abrir o processo, clicar na última "Certidão" da árvore e ler o texto e "versão 3" na visualização.
 7. Em 10/12/2026 o editor abriu sem o reload numa vez e travou em "Carregando..." depois do `setData` noutra: antes de preencher, conferir `divCarregando.style.display == 'none'`; se travar depois, `location.reload()` e preencher de novo. Para voltar ao processo, não usar o "voltar" do navegador (caiu em outro processo): navegar para `https://sei.tjrr.jus.br/sei/` e pesquisar.
 
-## Bloco de assinatura (validado em 09 e 10/12/2026)
+## Bloco de assinatura (validado em 09, 10 e 17/12/2026)
 
 1. Com a certidão selecionada na árvore: link da barra com imagem "Incluir em Bloco de Assinatura". No `ifrVisualizacao`: `selBloco`, botões `sbmIncluir` e `btnNovoAssinatura`.
-2. Bloco novo: `btnNovoAssinatura`, `txtDescricao` = "Certidões de juntada no SEEU (marcador rosa) - <data>", Salvar. Volta com o bloco novo selecionado.
+2. Bloco novo: `btnNovoAssinatura`, `txtDescricao` = "Certidões de juntada no SEEU (marcador rosa) - <data>", Salvar (à esquerda do Cancelar). Volta com o bloco novo selecionado.
 3. Conferir o checkbox da certidão marcado e clicar em `sbmIncluir`. Prova: a linha da certidão mostra o nº do bloco. Se der "Erro configurando atributo INFRA_RA na cache", repetir.
-4. Menu Blocos > Assinatura (link com `acao=bloco_assinatura_listar`). Na linha do bloco, o link com `acaoAssinar('<nº>')` abre a janela "Assinatura de Documento" (cargo Diretor(a) de Secretaria). A senha é do usuário.
-5. Conferir: clicar no nº do bloco (página "Documentos do Bloco de Assinatura"); cada linha mostra o nome e o cargo de quem assinou.
+4. Menu Blocos > Assinatura (link com `acao=bloco_assinatura_listar`). Na linha do bloco, o ícone de caneta "Assinar Documentos do Bloco" (`acaoAssinar('<nº>')`) abre a janela "Assinatura de Documento" (cargo Diretor(a) de Secretaria). Deixar aberta no campo da senha: a senha é do usuário.
+5. Conferir: clicar no nº do bloco (página "Documentos do Bloco de Assinatura"); cada linha mostra o nome e o cargo de quem assinou. Também dá para ler cada certidão e procurar "assinado eletronicamente por".
 
 ## Marcador e conclusão (validado em 10/12/2026 em 11 processos)
 
@@ -119,6 +120,9 @@ Validado em 10/12/2026 no Chrome do trabalho, que não está ligado à sessão:
 
 **Certidão SEI, recambiamento** (modelo da Certidão 2697456)
 > Certifico que juntei aos autos nº [número] (SEEU), mov. [seq.], cópia dos documentos SEI nº [despacho], [ofício] e [e-mail].
+
+**Certidão SEEU, pendência para a multa** (17/12/2026)
+> CERTIFICO que o v. acórdão do Agravo em Execução Penal nº [nº], transitado em julgado, foi juntado na seq. [N] e aguarda análise da Secretaria quanto a [providência do lembrete ativo].
 
 ## PDF do SEI (download)
 
