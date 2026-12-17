@@ -5,7 +5,7 @@ description: Junta no SEEU da VEP de Boa Vista/RR, com pendência de análise, o
 
 # Juntada no SEEU dos recursos vindos pelo SEI (marcador rosa)
 
-Versão 0.4 (10/12/2026). Primeira execução: 16 processos SEI com o marcador em 09/12/2026; 11 juntados e certificados no mesmo dia (leva 1, bloco 60596). Leva 2 em 10/12/2026: apelação e embargos com vários réus (10 juntadas em 2 processos SEI, bloco 60600); um acórdão já estava juntado e foi só certificado; uma apelação ficou com o usuário porque o acórdão veio sem o voto. Técnicas de tela: `vep-sei-seeu-canaime`. O lançamento dos dados no SEEU depois da juntada é da `vep-acordao` (pena) ou da skill do ato.
+Versão 0.5 (17/12/2026: multa só com pendência; PPL com atualização da pena pela `vep-acordao`). Versão 0.4 (10/12/2026). Primeira execução: 16 processos SEI com o marcador em 09/12/2026; 11 juntados e certificados no mesmo dia (leva 1, bloco 60596). Leva 2 em 10/12/2026: apelação e embargos com vários réus (10 juntadas em 2 processos SEI, bloco 60600); um acórdão já estava juntado e foi só certificado; uma apelação ficou com o usuário porque o acórdão veio sem o voto. Técnicas de tela: `vep-sei-seeu-canaime`. O lançamento dos dados no SEEU depois da juntada é da `vep-acordao` (pena) ou da skill do ato.
 
 O que chega ao SEI da VEP-SEC com o marcador:
 - Secretaria da Câmara Criminal (SCCR): ofício ou memorando-circular com acórdão de agravo em execução, HC, apelação ou embargos, às vezes com certidão de trânsito.
@@ -14,7 +14,10 @@ O que chega ao SEI da VEP-SEC com o marcador:
 ## Regras
 
 1. Plano, aprovação por leva, execução ato a ato e prova (Res. CNJ 615/2025). SEEU no perfil Analista, pelo Chrome.
-2. **Não desmarcar "gerar pendência no menu Análise de Juntadas".** A juntada fica pendente para o servidor analisar e lançar os dados. Nada de intimação, remessa, cadastro ou conclusão nesta skill.
+2. **O que fazer depois da juntada depende do que o acórdão atinge** (padrão do usuário, 17/12/2026):
+   - **Multa Penal** (e qualquer acórdão que não mexa na pena privativa de liberdade, como agravo ou HC desprovido ou não conhecido): **não desmarcar "gerar pendência no menu Análise de Juntadas"**. A juntada fica pendente para o servidor analisar e cumprir (lembretes de transferência de valores, baixa, arquivamento). Nada de intimação, remessa, cadastro ou conclusão.
+   - **Pena privativa de liberdade alterada** (pena redimensionada, regime, reincidência, absolvição, extinção da punibilidade, revisão criminal, substituição): Claude **já faz a atualização da pena conforme o acórdão** pela `vep-acordao` (nova pena, desmembramento, conferência do cálculo, certidão, atestado de pena e ciência às partes), no mesmo plano da leva. Remição concedida pelo TJ entra pela skill do ato (`vep-progressao`, item de remição).
+   - Em 17/12/2026 quatro juntadas de multa saíram sem pendência por engano. O SEEU não tem como gerar a pendência depois (nem pelo menu "...", nem em "Adicionar Documento" da movimentação): a saída foi juntar uma certidão curta (tipo 3, descrição 37), com a pendência marcada, dizendo que o acórdão da seq. N aguarda análise e qual lembrete ativo ele destrava.
 3. Claude clica em Assinar no SEEU. Código do e-mail ou senha são do usuário: notificar o celular com o número do processo e esperar.
 4. No SEI, Claude cria e grava a certidão, inclui num bloco de assinatura e abre a janela de assinatura; o usuário digita a senha. Depois da assinatura (conferida no bloco), Claude retira o marcador e conclui o processo, sem nova aprovação: isso já faz parte do plano aprovado.
 5. Portaria, art. 30: quem cumpre guia provisória e teve a pena mantida integralmente pelo acórdão da Câmara Criminal: a Secretaria está dispensada da juntada; o § 2º atribui a juntada ao Setor de Distribuição, com a guia definitiva. Apontar ao usuário antes de juntar. Art. 31: o ofício da SCCR pelo SEI é a remessa direta do tribunal que permite retificar depois.
