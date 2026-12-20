@@ -96,7 +96,8 @@ window.runW = async w => {
   // começa do endereço atual do iframe: sem isso a primeira leitura pega o PDF anterior
   let prev = null; try { prev = opener.frames[0].frames[w].location.href; } catch (e) {}
   while (!window.stopW) {
-    const r = await new Promise(res => { const to = setTimeout(() => { window.removeEventListener('message', h); res({ kind: 'none' }); }, 25000); const h = e => { const d = e.data || {}; if ((d.kind === 'go' || d.kind === 'none') && d.w === w) { clearTimeout(to); window.removeEventListener('message', h); res(d); } }; window.addEventListener('message', h); opener.postMessage({ kind: 'next', w }, '*'); });
+    const id = 'n' + w + '_' + (window.NID = (window.NID || 0) + 1) + '_' + Date.now();
+    const r = await new Promise(res => { const to = setTimeout(() => { window.removeEventListener('message', h); res({ kind: 'none' }); }, 25000); const h = e => { const d = e.data || {}; if ((d.kind === 'go' || d.kind === 'none') && d.w === w && d.id === id) { clearTimeout(to); window.removeEventListener('message', h); res(d); } }; window.addEventListener('message', h); opener.postMessage({ kind: 'next', w, id }, '*'); });
     if (r.kind === 'none') { statsW[w].none++; await sleep(3000); continue; }
     let url = null; const t0 = Date.now();
     while (Date.now() - t0 < 45000) { try { const u = opener.frames[0].frames[w].location.href; if (u && u.indexOf('seeu-transfer') > 0 && u !== prev) { url = u; break; } } catch (e) {} await sleep(300); }
@@ -107,4 +108,7 @@ window.runW = async w => {
     if ((statsW[w].ok % 10) === 0) salvar();
   }
 };
+// pedir capas: pedirCapas([...]); reenfileirar documentos: enfileirar(itens)
+window.pedirCapas = list => opener.postMessage({ kind: 'capas', list, id: 'cap' + Date.now() }, '*');
+window.enfileirar = items => opener.postMessage({ kind: 'enqueue', items, id: 'enq' + Date.now() }, '*');
 'leitor ok';

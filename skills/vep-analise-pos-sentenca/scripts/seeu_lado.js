@@ -51,7 +51,7 @@ T.mkRec = function (num, p) {
     links: Object.fromEntries(p.movs.slice(0, ai + 1).filter(m => m.link).map(m => [m.seq, m.link]))
   };
 };
-T.Q = T.Q || []; T.ARQ = T.ARQ || {};
+T.Q = T.Q || []; T.ARQ = T.ARQ || {}; T.SEEN = T.SEEN || new Set();
 const f0 = T.frames[0];
 T.pdfIfrs = ['pdfifr0', 'pdfifr1', 'pdfifr2'].map(id => {
   let x = f0.document.getElementById(id);
@@ -61,6 +61,8 @@ T.pdfIfrs = ['pdfifr0', 'pdfifr1', 'pdfifr2'].map(id => {
 T.handler = async (e) => {
   const d = e.data || {};
   if (d.kind === 'rec') return; // registros vão direto ao leitor
+  // cada mensagem traz id único; repetidas (ouvinte antigo em dobro) são ignoradas
+  if (!d.id || T.SEEN.has(d.id)) return; T.SEEN.add(d.id);
   if (d.kind === 'enqueue') { d.items.forEach(it => T.Q.push(it)); return; }
   if (d.kind === 'capas') { T.runCapas(d.list, e.source); return; }
   if (d.kind !== 'next') return;
@@ -74,10 +76,10 @@ T.handler = async (e) => {
     } catch (err) { T.ARQ[it.key] = ['ERRO ' + err.message]; }
     it = T.Q.shift();
   }
-  if (!it) { e.source.postMessage({ kind: 'none', w: wi }, '*'); return; }
+  if (!it) { e.source.postMessage({ kind: 'none', w: wi, id: d.id }, '*'); return; }
   T.pdfIfrs[wi].src = 'about:blank';
   setTimeout(() => { T.pdfIfrs[wi].src = 'https://seeu.pje.jus.br' + it.href; }, 50);
-  e.source.postMessage({ kind: 'go', key: it.key, w: wi }, '*');
+  e.source.postMessage({ kind: 'go', key: it.key, w: wi, id: d.id }, '*');
 };
 if (!T.hOn) { T.addEventListener('message', e => T.handler(e)); T.hOn = true; }
 // capas: lê cada processo e manda o registro ao leitor (src = janela do leitor)

@@ -1,11 +1,11 @@
 ---
 name: "vep-analise-pos-sentenca"
-description: "Analisa no SEEU da VEP de Boa Vista/RR, sem alterar nada, processos com sentença de extinção: intimação das partes, comunicação ao TRE (INFODIP), decurso de prazo e pendências; aponta os aptos ao arquivamento."
+description: "Analisa no SEEU da VEP de Boa Vista/RR, sem alterar nada, processos com sentença de extinção (pena privativa e execução de multa): intimação das partes, comunicação ao TRE (INFODIP), prazos, ordens sobre valores e pendências; aponta os aptos ao arquivamento."
 ---
 
 # Análise pós-sentença: processos aptos ao arquivamento
 
-Usar quando o usuário mandar uma lista de processos com sentença de extinção (cumprimento, indulto, prescrição, óbito), por exemplo o relatório "Processos extintos aguardando arquivamento" da Mesa do Analista, e pedir os que podem ser arquivados. Versão 0.2, validada em 14/12/2026 com 100 processos do Regime Aberto: 35 aptos.
+Usar quando o usuário mandar uma lista de processos com sentença de extinção (cumprimento, indulto, prescrição, óbito), por exemplo o relatório "Processos extintos aguardando arquivamento" da Mesa do Analista, e pedir os que podem ser arquivados. Versão 0.3. Validada em 14/12/2026 com 100 processos do Regime Aberto (35 aptos) e em 20/12/2026 com 205 execuções de multa (8 aptas; ver "Execução de multa").
 
 **A análise é somente leitura.** Arquivar, juntar comprovante do TRE ou praticar qualquer ato é outra etapa, com plano, aprovação por leva e prova (Res. CNJ 615/2025); ver "Arquivamento".
 
@@ -77,13 +77,33 @@ Não são pendência: ofício do DESIPE ou da unidade que só comunica o repasse
 
 **BNMP:** a sentença padrão manda adequar o BNMP e certificar a baixa de mandados "eventualmente expedidos". Em 14/12/2026 quase nenhum processo tinha essa certidão e o usuário ainda não decidiu se é requisito. Registrar como observação, sem barrar, salvo nos dois casos acima (óbito e certidão de pendência).
 
+## Execução de multa (validado em 20/12/2026, 205 processos da área Multa Penal)
+
+Ordem do usuário (20/12/2026): na execução de multa seguem as regras da execução fiscal. Os itens 3 a 5 acima (decurso de 5 dias, TRE como requisito e remessa à unidade) não se aplicam como na pena privativa. Conferir:
+
+1. **Sentença e decisões posteriores:** ler o dispositivo inteiro. A sentença da multa costuma vir como "EXTINTO O PROCESSO POR AUSÊNCIA DAS CONDIÇÕES DA AÇÃO" (Tema 931), "JULGADA PROCEDENTE A AÇÃO", "EXTINTA A EXECUÇÃO", "PREJUDICADA A AÇÃO", prescrição ou indulto: o detector de sentença tem de pegar a **última** decisão de magistrado com esses textos (`anc()` no leitor), não a sentença antiga de extinção da pena privativa (achado 0000443-46.2016).
+2. **Vista às partes e prazo de 15 dias:** MP e defesa intimados (remessa, DJ ao advogado ou remessa à Defensoria) e 15 dias úteis vencidos para cada parte, contados de "iniciados em" da confirmação da intimação. O recesso de 20/12 a 20/01 suspende a contagem (CPC, art. 220). "Ciente" do MP não encerra o prazo; renúncia ou "deixa de interpor recurso" encerram. Certidão de trânsito lançada antes dos 15 dias não supre o prazo.
+3. **Outras ordens da sentença:** cumprir as que houver. Atenção especial a **transferência, bloqueio, desbloqueio, levantamento ou conversão de valores** (SISBAJUD, RENAJUD, FUNPEN/FUNPER) na sentença ou em decisão posterior; conferir nos autos a prova do cumprimento (certidão de transferência, comprovante de resgate). INFODIP ou TRE só é pendência quando a sentença manda; "comunicações de praxe, se necessárias" não barra o arquivamento (o usuário mandou arquivar sem ordenar, 20/12/2026).
+4. **Agravo do MP:** o MP agrava quase todas as extinções pelo Tema 931. Com agravo interposto, o processo vai para "Concluso ou recurso" até o acórdão. Acórdão juntado: ler o resultado ("nego provimento" mantém a extinção; "dou provimento" reforma e a execução continua) e verificar ciência às partes e pendência de análise de juntada.
+5. **Capa:** "Vista ao Ministério Público/Defensoria (Não-Bloqueante)" indica vista ainda não lida; "DISPONIBILIZADO NO DJ ... Erro ao publicar" sem reenvio é intimação com erro; Cumprimentos para Expedir e Análise de Juntadas contam como pendência.
+
+**Arquivamento da multa:**
+- O diálogo de arquivamento da multa não mostra motivo (o campo fica oculto): só rádio Definitivo e "Arquivar". Prova: "ARQUIVADO DEFINITIVAMENTE".
+- Para não mexer na tela do usuário, a capa pode ser aberta num iframe oculto no quadro "blank" (`window.top.frames[0]`); o menu "..." e o diálogo funcionam ali.
+- **"Não é possível arquivar o processo com pendências ativas"** (incidentes, eventos ou medidas diversas): acontece quando o processo era execução da pena privativa e ficou com incidente pendente antes de virar multa; a classe Execução de Pena de Multa esconde as abas de Eventos e Incidentes. Procedimento do usuário (20/12/2026), **sem certidão**:
+  1. Na área Multa Penal, menu "..." da sentença, `REDISTRIBUIR`. Na tela de arquivo, "Dispensar Arquivo" (`concluir()`).
+  2. Formulário: `tipoCompetenciaProcesso` 18 (Vara de Execução em Meio Aberto), `codAreaDeVaras` 3335 (Regime Aberto de Boa Vista), `tipoDistribuicaoProcesso` 6 (Redistribuição Automática), `idMotivoRedistribuicaoProcesso` 5 (Alteração de Competência do Órgão), 3 s entre um e outro. Classe de destino: clicar no campo `descricaoClasseProcessual`, digitar de verdade "Execução da Pena" e clicar em "386 - Execução da Pena" na lista (o JS não preenche). Reler campos e número do processo e clicar Finalizar. Prova: "Juízo: Vara de Execuções Penais em Regime Aberto de Boa Vista - VEP" e "REDISTRIBUÍDO PARA COMPETÊNCIA EXCLUSIVA...".
+  3. Trocar a área para o Regime Aberto (a lista de áreas muda de ordem: conferir na screenshot). Na capa, aba "Incidentes Pendentes"; para cada um, `openIncidente(id)`, conferir processo e "Concedido: Pendente", substituir `confirm` e clicar `removeButton`. Prova: "ATO ORDINATÓRIO PRATICADO Incidente N - ... removido" e a aba vazia.
+  4. Arquivar na área do Aberto com motivo 1 (Extinção da Punibilidade). Validado em 0000393-20.2016, 0000427-92.2016, 0002059-90.2015, 0006548-39.2016, 1000408-64.2019 e 1000596-86.2021 (incidentes de Livramento Condicional e Fixação/Alteração de Regime).
+- O arquivamento só aparece na área do Juízo do processo: multa na área Multa Penal; depois da redistribuição, no Regime Aberto.
+
 ## Leitura em lote (validada em 14/12/2026)
 
 Scripts em `scripts/`. Técnicas de base na `vep-triagem-expedientes` e na `vep-sei-seeu-canaime`.
 
 1. Aba do SEEU logada (Analista): rodar `seeu_lado.js`. Ele baixa capas, guarda a fila de documentos e cria três iframes no quadro "blank" (que não navega).
 2. Na mesma aba: `window.top.open('https://seeu-transfer.s3.sa-east-1.amazonaws.com/', 'seeuleitor')`. Na aba nova (origem do S3) rodar `leitor_s3.js`: guarda as capas (REC) e os textos (TXS) com cópia no `localStorage` e lê os PDFs com leitor próprio.
-3. Na aba do leitor: `opener.postMessage({kind:'capas', list:[...]}, '*')` e depois `stopW=false; runW(0); runW(1); runW(2)`. Tempo real: 100 capas em cerca de 5 minutos e 450 documentos em cerca de 6 minutos.
+3. Na aba do leitor: `pedirCapas([...])` e depois `stopW=false; runW(0); runW(1); runW(2)`. Tempo real: 100 capas em cerca de 5 minutos e 450 documentos em cerca de 6 minutos.
 4. Rodar `analise_pos_sentenca.js` na aba do leitor: `linhaPos(n)` dá o resumo de cada processo; `exportD(n)` com `blocos()` dá a leitura de cada movimento e peça. Ler tudo antes de classificar.
 
 Variante validada em 14/12/2026 (16 processos, 87 PDFs em cerca de 1 minuto): 20 iframes no quadro "blank"; o leitor pede cada lote por `postMessage({kind:'loadb',start})`, o lado do SEEU carrega os 20 endereços e responde `loadedb` com as chaves (processo|seq|i) depois de 7 s; o leitor lê os 20 e pede o próximo lote. Conferir em cada texto o número do processo.
@@ -96,6 +116,7 @@ Cuidados:
 - Login: "Login Corporativo" reabre sem senha quando o SSO está vivo. A lista de áreas muda de ordem: conferir na screenshot antes de clicar (um clique na posição antiga caiu na Corregedoria dos Presídios). "Acesso negado" em todas as capas logo após o login: refazer o login.
 - O aviso "A sessão para assinatura simplificada irá expirar" trava a aba; OK só renova a sessão.
 - O campo Conclusão não veio no HTML baixado no Regime Aberto: usar as movimentações.
+- **Mensagens em dobro (achado de 20/12/2026):** se o `seeu_lado.js` já tinha rodado na mesma aba numa versão antiga, pode haver dois ouvintes de `message`: cada pedido sai em dobro, o texto de uma peça fica com a chave da seguinte e as capas são lidas duas vezes. A versão atual exige `id` único em cada mensagem e ignora repetidas; o leitor manda `id` em `capas`, `enqueue` e `next`. Conferir sempre se o texto traz o carimbo da própria peça.
 - Ao terminar: `localStorage.clear()` na aba do leitor (dados de apenados) e fechar as abas abertas.
 
 ## Classificação

@@ -130,4 +130,12 @@ window.exportD = n => {
 };
 // saída em blocos de até 900 caracteres (o retorno do JS corta strings longas)
 window.blocos = txt => { const B = []; let cur = ''; txt.split('\n').forEach(l => { while (l.length > 900) { if (cur) { B.push(cur); cur = ''; } B.push(l.slice(0, 900)); l = l.slice(900); } if ((cur + '\n' + l).length > 900) { B.push(cur); cur = l; } else cur = cur ? cur + '\n' + l : l; }); if (cur) B.push(cur); return B; };
+
+// execução de multa: a sentença é a ÚLTIMA decisão de magistrado com estes textos (a extinção antiga da pena privativa fica antes)
+window.RXS = /EXTIN|PREJUDICAD|PRESCRI|INDULTO|GRAÇA|ACOLHID|PROCEDENTE|JULGAD|ARQUIVAMENTO|REJEITAD|PAGAMENTO|QUITA/i;
+window.anc = n => { const r = REC[n]; const ds = r.movs.filter(m => m.a && /Magistrad|Juiz|Juíza/i.test(m.resp) && !/^EXPEDI/.test(m.txt)); const s = [...ds].reverse().find(m => RXS.test(m.txt)); return s ? s.seq : r.sent; };
+// 15 dias úteis a partir de "iniciados em", com o recesso de 20/12 a 20/01 suspenso (feriados: completar FER)
+window.FER = new Set(['2026-09-07', '2026-10-12', '2026-11-02', '2026-11-20', '2026-12-08', '2027-01-01']);
+window.util = d => { const k = d.toISOString().slice(0, 10); const md = (d.getMonth() + 1) * 100 + d.getDate(); return d.getDay() % 6 !== 0 && !FER.has(k) && !(md >= 1220 || md <= 120); };
+window.fim15 = ini => { const d = new Date(ini); while (!util(d)) d.setDate(d.getDate() + 1); let c = 1; while (c < 15) { d.setDate(d.getDate() + 1); if (util(d)) c++; } return d; };
 'analise ok';
