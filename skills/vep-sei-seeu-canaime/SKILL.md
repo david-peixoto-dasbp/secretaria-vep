@@ -123,7 +123,7 @@ Validadas em 23/11/2026 no Chrome do trabalho; ampliadas em 24/11/2026 (Multa Pe
 - **Adicionar marcador:** "Gerenciar Marcador", botão "Adicionar"; a lista de marcadores é um menu próprio (clicar e escolher pela imagem) que grava `hdnIdMarcador`; pelo JS basta pôr o id em `hdnIdMarcador`, o texto em `txaTexto` e clicar em Salvar. Ids: 4707 "Aguardando resposta" (amarelo). Prova: a lista "Marcadores do Processo" com o texto e a data.
 - **Voltar do editor:** o "voltar" do navegador pode cair em outro processo; navegar para `https://sei.tjrr.jus.br/sei/` e pesquisar.
 - **E-mail pelo SEI (validado em 10/12/2026):** com o documento selecionado, o link "Enviar Documento por Correio Eletrônico" chama `enviarEmailDocumento()`; abrir `linkDocumentoEnviarEmail` (do `ifrConteudoVisualizacao`) na própria aba. De: `selDe` (varaexecucaopenal@tjrr.jus.br). Para: clicar no campo, digitar o endereço e Enter (vai para `hdnDestinatario`). `txtAssunto`, `txaMensagem`; o documento já vem em `hdnDocumentos`. Botão `button[name=btnEnviar]`. Sai o aviso "E-mail enviado" (fechar com Enter) e o SEI cria sozinho o documento "E-mail <nº>" no processo, que é o comprovante. O envio só com a confirmação do usuário (destinatário, assunto, mensagem e anexos).
-- Assinar e enviar no SEI são atos do usuário.
+- Assinar no SEI é ato do usuário. Enviar também, salvo quando a skill do ato autoriza: processo SEI de recurso cuja execução tramita em outro juízo, que Claude certifica e envia direto à vara correspondente (`vep-juntada-recursos-sei`, regra 11; 22/12/2026).
 
 ## Canaimé
 

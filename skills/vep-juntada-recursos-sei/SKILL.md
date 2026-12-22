@@ -5,7 +5,7 @@ description: Junta no SEEU da VEP de Boa Vista/RR os acórdãos e documentos do 
 
 # Juntada no SEEU dos recursos vindos pelo SEI (marcador rosa)
 
-Versão 0.5 (17/12/2026: multa só com pendência; PPL com atualização da pena pela `vep-acordao`). Versão 0.4 (10/12/2026). Primeira execução: 16 processos SEI com o marcador em 09/12/2026; 11 juntados e certificados no mesmo dia (leva 1, bloco 60596). Leva 2 em 10/12/2026: apelação e embargos com vários réus (10 juntadas em 2 processos SEI, bloco 60600); um acórdão já estava juntado e foi só certificado; uma apelação ficou com o usuário porque o acórdão veio sem o voto. Técnicas de tela: `vep-sei-seeu-canaime`. O lançamento dos dados no SEEU depois da juntada é da `vep-acordao` (pena) ou da skill do ato.
+Versão 0.6 (22/12/2026: execução em outro juízo, certificar e encaminhar o processo SEI à vara correspondente; busca pela Busca Execução). Versão 0.5 (17/12/2026: multa só com pendência; PPL com atualização da pena pela `vep-acordao`). Versão 0.4 (10/12/2026). Primeira execução: 16 processos SEI com o marcador em 09/12/2026; 11 juntados e certificados no mesmo dia (leva 1, bloco 60596). Leva 2 em 10/12/2026: apelação e embargos com vários réus (10 juntadas em 2 processos SEI, bloco 60600); um acórdão já estava juntado e foi só certificado; uma apelação ficou com o usuário porque o acórdão veio sem o voto. Técnicas de tela: `vep-sei-seeu-canaime`. O lançamento dos dados no SEEU depois da juntada é da `vep-acordao` (pena) ou da skill do ato.
 
 O que chega ao SEI da VEP-SEC com o marcador:
 - Secretaria da Câmara Criminal (SCCR): ofício ou memorando-circular com acórdão de agravo em execução, HC, apelação ou embargos, às vezes com certidão de trânsito.
@@ -26,6 +26,7 @@ O que chega ao SEI da VEP-SEC com o marcador:
 8. **Antes de juntar, ver se o documento já está nos autos** (mesmo nº de ofício no nome do arquivo ou juntada de acórdão recente). Se já estiver, não juntar de novo: a certidão do SEI registra a mov. existente. Processo **arquivado** não mostra "Juntar Documento": não desarquivar sem ordem do usuário.
 9. Acórdão incompleto (sem o voto, "Insira o voto aqui..."): não juntar; deixar com o usuário.
 10. **Marcador amarelo "Aguardando resposta"** (id 4707; não usar o duplicado "Aguadando Resposta") sempre que houver determinação ou ato que espere retorno: ofício ou e-mail com prazo, pedido de confirmação de recebimento, despacho que manda juntar a resposta quando chegar. No texto do marcador: de quem se espera, o documento (nº SEI) e o prazo. O marcador de tarefa (rosa ou da Corregedoria) sai quando a tarefa termina; o amarelo fica e o processo não é concluído enquanto se espera.
+11. **Execução em outro juízo** (padrão do usuário, 22/12/2026; ex.: Rorainópolis, Mucajaí, VEPEMA): não juntar no SEEU e não esperar nova aprovação. Certidão no SEI com o número da execução e a vara (modelo "Certidão SEI, execução em outro juízo"), no bloco de assinatura; assinada, retirar o marcador e enviar o processo SEI direto à unidade dessa vara (roteiro "Envio a outra unidade"). Se o mesmo processo SEI tiver também juntadas nesta Vara (vários réus), uma certidão só para tudo e envio com "Manter processo aberto na unidade atual" marcado; depois concluir aqui. Em 21/12/2026 o 0027995-23.2026.8.23.8000 (Edmilson Rocha de Sousa, execução em Rorainópolis) ficou parado por falta desta regra. A Portaria, art. 9º, manda usar a Carta Precatória Eletrônica do SEEU na comunicação entre unidades que usam o SEEU; o envio pelo SEI do ofício da SCCR endereçado à VEP não é carta precatória, mas apontar ao usuário se surgir dúvida no caso.
 
 ## Fase 1: levantamento (só leitura)
 
@@ -33,13 +34,13 @@ O que chega ao SEI da VEP-SEC com o marcador:
 2. **Árvore.** Abrir cada um pela pesquisa rápida (`txtPesquisaRapida` e `frmProtocoloPesquisaRapida.submit()`), esperar 3 s e ler `ifrArvore`: âncoras `anchor<id>` (documento) e `anchorUG<id>` (unidade). Documentos novos são os posteriores ao último ato da VEP-SEC.
 3. **Ofício.** Clicar na âncora e ler `ifrConteudoVisualizacao` > `ifrVisualizacao` (`body.innerText`): recurso, apenado, execução citada, "informo o trânsito em julgado", "URGENTE".
 4. **PDF do processo** (ver abaixo) e leitura com `pdftotext -layout`; índice pelos rodapés "`<Documento> SEI <processo> / pg. N`". Do acórdão: partes, dispositivo ("acordam"), voto ("PELO EXPOSTO", "Diante do exposto"), data. Acórdão anexado como imagem (cada página com `/img1` e só o carimbo do SEI em texto, visto em 17/12/2026): ler por captura de tela.
-5. **SEEU.** Capa por `visualizacaoProcesso.do?actionType=visualizar&numeroUnico=<20 dígitos>`. Conferir nome, Juízo (área) e se o documento já foi juntado. Execução (classe 386): a aba Movimentações é `tabItemprefix4` e as linhas têm 7 células (seq. em `cells[2]`); comunicado, carta e multa têm 6 (seq. em `cells[1]`). Na multa, ler também os lembretes ativos da capa ("aguardar julgamento do agravo", "transferir valores", "baixa e arquivamento"). Número errado no ofício: testar o dígito verificador CNJ e confirmar pelo nome. Apelação: achar a execução de cada réu pela Busca Avançada (`processo/buscaProcesso.do?actionType=iniciar`, campo `nomeParte`, `buscarCompetenciasSemelhantesComarca`); a Multa Penal não entra nas competências semelhantes.
+5. **SEEU.** Capa por `visualizacaoProcesso.do?actionType=visualizar&numeroUnico=<20 dígitos>`. Conferir nome, Juízo (área) e se o documento já foi juntado. Execução (classe 386): a aba Movimentações é `tabItemprefix4` e as linhas têm 7 células (seq. em `cells[2]`); comunicado, carta e multa têm 6 (seq. em `cells[1]`). Na multa, ler também os lembretes ativos da capa ("aguardar julgamento do agravo", "transferir valores", "baixa e arquivamento"). Número errado no ofício: testar o dígito verificador CNJ e confirmar pelo nome. Achar a execução de cada réu pela **Busca Execução** (menu Processos > Busca > Execução Penal, `buscaProcessoExecucao.do`; campo `nomeParte` e botão Pesquisar; padrão do usuário, dez/2026): a pesquisa é nacional e mostra a vara de cada execução, inclusive de outras comarcas (validado em 21/12/2026). A Busca Avançada (`buscaProcesso.do`) só cobre as competências semelhantes da comarca e não acha a Multa Penal nem execuções de outras comarcas.
 6. **Vários réus (apelação, embargos):** listar todos os apelantes ou embargantes do cabeçalho do acórdão e buscar cada um. Confirmar a execução pela aba Processos Criminais (a ação penal vinculada é a do acórdão); homônimo não conta. Quem não tiver execução entra na certidão como não localizado.
 7. **Alertas para o plano:** efeito imediato (revogação de livramento, regressão, regime alterado, pena redimensionada), recomendação ao juízo, divergência entre ofício e acórdão (número, classe, ano), acórdão incompleto (ex.: "Insira o voto aqui..."), área do processo diferente da VEP (Multa Penal, Regime Aberto, Corregedoria dos Presídios).
 
 ## Fase 2: plano
 
-Tabela por processo: SEI, recurso, apenado, execução (área), resultado, o que se faz depois da juntada (pendência, ou atualização da pena pela `vep-acordao`), alerta. Texto da certidão do SEI. Hipóteses do art. 30. Pedir aprovação da leva.
+Tabela por processo: SEI, recurso, apenado, execução (área), resultado, o que se faz depois da juntada (pendência, ou atualização da pena pela `vep-acordao`; execução em outro juízo: certidão e envio à vara, regra 11), alerta. Texto da certidão do SEI. Hipóteses do art. 30. Pedir aprovação da leva.
 
 ## Fase 3: execução, processo a processo
 
@@ -85,6 +86,10 @@ Por JS, um processo por chamada; no fim da chamada, já pesquisar o próximo (`t
 2. Link da barra com imagem "Gerenciar Marcador"; no `ifrVisualizacao`, trocar `confirm` por função que devolve `true` e clicar no link com `acaoRemover(...)` cujo texto tem "RECURSO - DECIS". Prova: a lista fica sem marcadores.
 3. Link "Concluir Processo"; conferir `optSomenteConcluir` marcado e clicar em Salvar. Esperar até 8 s pela prova "Processo não possui andamentos abertos." antes de pesquisar o próximo (com 3 s fixos a prova não apareceu numa vez; reabrir o processo e conferir que a barra só mostra "Reabrir Processo").
 
+## Envio a outra unidade (a validar no primeiro uso)
+
+Na barra do processo, link com imagem "Enviar Processo"; no `ifrVisualizacao`, digitar no campo de unidades a sigla ou o nome da vara e escolher na lista; marcar "Manter processo aberto na unidade atual" só no caso de vários réus (regra 11); clicar em Enviar. Prova: o andamento mostra o processo remetido à unidade. Anotar aqui a sigla de cada vara usada (Rorainópolis, Mucajaí, VEPEMA de Boa Vista e outras).
+
 ## Marcador "SEEU CORREGEDORIA DE PRESÍDIOS" (validado em 10/12/2026 em 9 processos)
 
 Mesmo fluxo, mas o marcador reúne casos diferentes. Ler todos os documentos antes do plano (internos pelo JS; externos em PDF por captura de tela do visualizador) e separar:
@@ -120,6 +125,9 @@ Validado em 10/12/2026 no Chrome do trabalho, que não está ligado à sessão:
 
 **Certidão SEI, recambiamento** (modelo da Certidão 2697456)
 > Certifico que juntei aos autos nº [número] (SEEU), mov. [seq.], cópia dos documentos SEI nº [despacho], [ofício] e [e-mail].
+
+**Certidão SEI, execução em outro juízo** (22/12/2026)
+> Certifico que a execução penal de [nome], referente à [Apelação Criminal nº ...], tramita no SEEU sob o nº [número], na [vara e comarca], motivo pelo qual deixo de juntar nesta Vara o [Ofício nº .../2026-VPR/SCR/SCCR] ([nº SEI]) e o acórdão ([nº SEI]) e encaminho este processo àquela unidade para as providências cabíveis.
 
 **Certidão SEEU, pendência para a multa** (17/12/2026)
 > CERTIFICO que o v. acórdão do Agravo em Execução Penal nº [nº], transitado em julgado, foi juntado na seq. [N] e aguarda análise da Secretaria quanto a [providência do lembrete ativo].
