@@ -5,7 +5,7 @@ description: Consulta por data do fato para a VEP de Boa Vista/RR: frações de 
 
 # Base legal da execução por data do fato
 
-Versão 0.1 (19/11/2026), conferida em fontes nesta data (lista no fim). Consultada pela `vep-conferencia-cadastro`, `vep-guia-nova`, `vep-acordao` e `vep-progressao`: se uma delas divergir desta base, vale esta e a divergência vai ao usuário. Lei ou precedente novo: atualizar aqui, com a data.
+Versão 0.2 (24/12/2026): livramento na Lei de Drogas (art. 44, parágrafo único, e Tema 1.355/STJ), arma de uso restrito, homicídio qualificado com morte e natureza do crime anterior. Versão 0.1 (19/11/2026), conferida em fontes nesta data (lista no fim). Consultada pela `vep-conferencia-cadastro`, `vep-guia-nova`, `vep-acordao` e `vep-progressao`: se uma delas divergir desta base, vale esta e a divergência vai ao usuário. Lei ou precedente novo: atualizar aqui, com a data.
 
 ## Como usar
 
@@ -28,7 +28,7 @@ VGA = violência à pessoa ou grave ameaça.
 
 Regras por janela:
 - **B**: o reincidente não específico em hediondo fica em 2/5, não 3/5 (Tema 1.084/STJ, REsp 1.918.338/MT: retroage o art. 112, V). Regra geral da janela: comparar a fração da Lei 8.072/1990 com a do Pacote para a mesma situação e aplicar a menor. Sem vedação de livramento por resultado morte (a vedação é de 2020 e não retroage).
-- **C**: reincidente genérico em crime com VGA = 25% (o IV pede reincidência em crime com VGA; no SEEU, VGA com "Reincidente Comum" sugere 25% e com "Reincidente Específico", 30%). Reincidente não específico em hediondo = 40%, ou 50% com resultado morte (Tema 1.084). Feminicídio de primário com fato de 10/10/2024 em diante: 55%, vedado o livramento (VI-A, Lei 14.994/2024). Homicídio qualificado consumado e feminicídio anterior a 10/10/2024: conferir se o juízo enquadra no VI, a (resultado morte); na dúvida, levar ao usuário.
+- **C**: reincidente genérico em crime com VGA = 25% (o IV pede reincidência em crime com VGA; no SEEU, VGA com "Reincidente Comum" sugere 25% e com "Reincidente Específico", 30%). Reincidente não específico em hediondo = 40%, ou 50% com resultado morte (Tema 1.084). Feminicídio de primário com fato de 10/10/2024 em diante: 55%, vedado o livramento (VI-A, Lei 14.994/2024). Homicídio qualificado consumado (inclusive feminicídio anterior a 10/10/2024, que era qualificadora): 50%, pelo VI, a (padrão do usuário, dez/2026); conferir na sentença ou no acórdão se houve o resultado morte.
 - **D**: a Lei 15.358/2026 não tratou do reincidente não específico em hediondo: 70%, pela lógica do Tema 1.084; levar ao usuário se o SEEU sugerir outro valor. Em vigor em 25/03/2026; fato de 24/03/2026: conferir a publicação.
 - **E**: os incisos I a III foram renumerados; citar o inciso pela redação da janela. 1/6 é mais gravoso que 16% e não retroage; a exclusão dos crimes do Título XII do CP (Estado Democrático de Direito) é benéfica e retroage. ADIs 7966 e 7967 pendentes; a cautelar de 09/05/2026 só alcança as execuções do 8 de janeiro no STF.
 - **Todas**: tráfico privilegiado (art. 33, § 4º, da Lei 11.343/2006) é comum (art. 112, § 5º, da LEP; SV 63). Falta grave interrompe e reinicia a contagem sobre a pena remanescente (§ 6º). O exame criminológico (§ 1º, Lei 14.843/2024) não é fração e não entra na conferência do cadastro.
@@ -38,6 +38,7 @@ Regras por janela:
 - Mais de 1/3: não reincidente em crime doloso, com bons antecedentes (I). Mais de 1/2: reincidente em crime doloso (II). Mais de 2/3: hediondo, equiparado, tráfico de pessoas (Lei 13.344/2016) ou terrorismo, se não for reincidente específico em crimes dessa natureza (V).
 - Primário com maus antecedentes: a lei é omissa; levar ao usuário.
 - Reincidente genérico com crime atual hediondo: 2/3, sem vedação (o V exige especificidade).
+- **Lei de Drogas (art. 44, parágrafo único):** 2/3 nos crimes dos arts. 33, caput e § 1º, e 34 a 37, vedado ao reincidente específico. Alcança a associação para o tráfico (art. 35), embora ela não seja hedionda (Tema 1.355/STJ, REsp 2.073.971/SP e 2.089.938/SP, Terceira Seção, 10/06/2026): a progressão segue a do crime comum (16% ou 20%; 1/6 na janela B), e o livramento é de 2/3, ou vedado se a condenação anterior também for por crime desses artigos. O cadastro costuma vir com 1/3 ou 1/2. O tráfico privilegiado (§ 4º) fica fora: 1/3 ou 1/2. Casos: 1000753-59.2021 e 1000213-40.2023.
 - Vedações por data do fato: de 23/01/2020, hediondo com resultado morte (art. 112, VI, a, e VIII); de 10/10/2024, feminicídio de primário (VI-A); de 25/03/2026, também comando de organização criminosa ultraviolenta (VI, b), feminicídio (VI, d) e os crimes de domínio social estruturado e de favorecimento (Lei 15.358/2026, art. 2º, § 4º, III).
 - No SEEU: Comum Primário 1/3, Comum Reincidente 1/2, Hediondo 2/3 ou Vedado. Hediondo com reincidência específica no campo de livramento impede o cálculo do benefício (é o efeito da vedação do art. 83, V).
 - Guias com primário numa e reincidente noutra: há dois entendimentos (cada guia com a sua fração, ou todas a 1/2). O campo Manter fração do desmembramento escolhe entre eles (Orientação CGJ/SEEU nº 6); seguir o entendimento do juízo e, na dúvida, levar ao usuário.
@@ -50,8 +51,8 @@ Rol taxativo. Conferir a data em que o dispositivo entrou no rol ("Incluído pel
 |---|---|
 | Tráfico (Lei 11.343/2006, art. 33, caput e § 1º) | equiparado |
 | Tráfico privilegiado (art. 33, § 4º) | comum, em qualquer data (SV 63) |
-| Associação para o tráfico (art. 35) | comum |
-| Arts. 34, 36 e 37 da Lei de Drogas | conferir caso a caso |
+| Associação para o tráfico (art. 35) | comum na progressão; livramento de 2/3 pelo art. 44, parágrafo único (item 2) |
+| Arts. 34, 36 e 37 da Lei de Drogas | conferir caso a caso; livramento de 2/3 pelo art. 44, parágrafo único |
 | Homicídio qualificado (CP, art. 121, § 2º) | hediondo para fato a partir de 07/09/1994 (Lei 8.930/1994) |
 | Feminicídio | hediondo como qualificadora a partir de 10/03/2015 (Lei 13.104/2015); como crime autônomo (art. 121-A), a partir de 10/10/2024 |
 | Latrocínio (art. 157, § 3º, morte) | hediondo desde 1990 |
@@ -62,7 +63,7 @@ Rol taxativo. Conferir a data em que o dispositivo entrou no rol ("Incluído pel
 | Estupro e estupro de vulnerável (arts. 213 e 217-A) | hediondos (antes da Lei 12.015/2009, estupro e atentado violento ao pudor, mesmo simples, já eram) |
 | Furto com explosivo (art. 155, § 4º-A) | hediondo a partir de 23/01/2020 |
 | Posse ou porte de arma de uso proibido (Lei 10.826/2003, art. 16) | hediondo a partir de 23/01/2020 |
-| Posse ou porte de arma de uso restrito (art. 16) e figuras do § 1º com arma de uso permitido | hediondo pela Lei 13.497/2017 (fatos de 27/10/2017 em diante), mas o Pacote restringiu ao uso proibido e a jurisprudência aplica a retroatividade benéfica (STJ, Informativo 684, para arma de uso permitido com numeração suprimida). Levar ao usuário antes de mudar |
+| Posse ou porte de arma de uso restrito (art. 16) e figuras do § 1º com arma de uso restrito ou permitido | fato a partir de 23/01/2020: comum, porque o art. 1º, parágrafo único, II, só alcança o uso proibido (16% e 1/3 para primário; reconhecido pelo juízo no 1000674-41.2025, mov. 52.1). Fato de 27/10/2017 a 22/01/2020: era hediondo pela Lei 13.497/2017, mas a jurisprudência aplica a retroatividade benéfica (STJ, Informativo 684, para arma de uso permitido com numeração suprimida): levar ao usuário antes de mudar. O Sugerir do SEEU traz hediondo |
 | Comércio ilegal e tráfico internacional de arma (arts. 17 e 18) | hediondo a partir de 23/01/2020 |
 | Organização criminosa (Lei 12.850/2013, art. 2º) | hediondo só se direcionada a crime hediondo ou equiparado, fato a partir de 23/01/2020 |
 | Domínio social estruturado e favorecimento (Lei 15.358/2026) | hediondo a partir de 25/03/2026 |
@@ -82,6 +83,9 @@ Outras inclusões recentes (Leis 14.811/2024, 15.134/2025 e 15.159/2025, entre o
 | Fração agravada em hediondo | art. 112, VII e VIII, LEP | crime atual e anterior hediondos ou equiparados |
 | Fração agravada com VGA (janelas C e D) | art. 112, IV, LEP | crime atual e anterior com VGA |
 | Vedação do livramento | art. 83, V, CP | reincidência específica em hediondo ou equiparado |
+| Vedação do livramento na Lei de Drogas | art. 44, parágrafo único, Lei 11.343/2006 | crime atual e anterior dos arts. 33, caput e § 1º, e 34 a 37 |
+
+- **Natureza do crime anterior:** a da lei vigente na data daquele fato. Roubo com arma de fogo de antes de 23/01/2020 é comum e não gera reincidência específica em hediondo (1000355-49.2020, decisão no mov. 194.1). A menção a "reincidência específica" na dosimetria da sentença não decide a fração (1002111-20.2025).
 
 - **Tráfico privilegiado:** condenação anterior ou atual por tráfico privilegiado não gera reincidência específica em hediondo (SV 63; STF, Rcl 87.875, 2026). O apenado continua reincidente genérico: 20% ou 25% na janela C, 1/2 no livramento, sem vedação.
 - **Documento:** sem prova do trânsito, da extinção ou da natureza do crime anterior (certidão de antecedentes, guia ou cópia do título anterior), não presumir; pedir ao usuário.
@@ -105,4 +109,4 @@ A secretaria aponta indício; quem declara é o juiz. Não descadastrar nada.
 
 ## Fontes conferidas em 19/11/2026
 
-SV 63 do STF (2025); STF, HC 176.473/RR e Rcl 87.875; STJ, EREsp 1.738.968/MG, Tema 1.208, Tema 1.084 (REsp 1.918.338/MT), Tema 1.100, EREsp 1.624.564/SP e Informativo 684; Leis 12.234/2010, 14.994/2024, 15.160/2025, 15.358/2026 e 15.402/2026 (ADIs 7966 e 7967; cautelar de 09/05/2026 restrita ao 8 de janeiro).
+SV 63 do STF (2025); STF, HC 176.473/RR e Rcl 87.875; STJ, EREsp 1.738.968/MG, Tema 1.208, Tema 1.084 (REsp 1.918.338/MT), Tema 1.100, Tema 1.355 (conferido em 24/12/2026), EREsp 1.624.564/SP e Informativo 684; Leis 12.234/2010, 14.994/2024, 15.160/2025, 15.358/2026 e 15.402/2026 (ADIs 7966 e 7967; cautelar de 09/05/2026 restrita ao 8 de janeiro).
